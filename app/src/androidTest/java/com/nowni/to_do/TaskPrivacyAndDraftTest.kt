@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.matcher.RootMatchers.isDialog as isEspressoDialog
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import com.nowni.to_do.core.notification.NotificationHelper
 import java.time.LocalDate
@@ -83,7 +84,7 @@ class TaskPrivacyAndDraftTest {
         compose.onNode(isToggleable()).performScrollTo().performClick()
         selectTomorrow(tomorrow)
         compose.onNodeWithText("OK").performClick()
-        onView(withId(android.R.id.button1)).perform(click())
+        onView(withId(android.R.id.button1)).inRoot(isEspressoDialog()).perform(click())
         val dateText = tomorrow.format(DateTimeFormatter.ofPattern("dd MMM yyyy"))
         val reminder = compose.onNode(hasText("$dateText,", substring = true) and hasClickAction())
         val reminderText = reminder.fetchSemanticsNode().config[
