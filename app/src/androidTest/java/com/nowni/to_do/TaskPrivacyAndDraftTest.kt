@@ -20,7 +20,6 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.rule.GrantPermissionRule
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.matcher.ViewMatchers.withId
@@ -38,10 +37,15 @@ import org.junit.rules.TestRule
 
 class TaskPrivacyAndDraftTest {
     @get:Rule(order = 0)
-    val notifications: TestRule = if (Build.VERSION.SDK_INT >= 33) {
-        GrantPermissionRule.grant(Manifest.permission.POST_NOTIFICATIONS)
-    } else {
-        TestRule { base, _ -> base }
+    val notifications = TestRule { base, _ ->
+        if (Build.VERSION.SDK_INT >= 33) {
+            val instrumentation = InstrumentationRegistry.getInstrumentation()
+            instrumentation.uiAutomation.grantRuntimePermission(
+                instrumentation.targetContext.packageName,
+                Manifest.permission.POST_NOTIFICATIONS
+            )
+        }
+        base
     }
 
     @get:Rule(order = 1)

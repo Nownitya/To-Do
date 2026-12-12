@@ -7,23 +7,29 @@ import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.nowni.to_do.core.notification.NotificationHelper
 import com.nowni.to_do.domain.repository.TaskRepository
-import kotlinx.coroutines.CoroutineDispatcher
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
-@HiltWorker
-class ReminderWorker @Inject constructor(
+class ReminderWorker internal constructor(
     context: Context,
     params: WorkerParameters,
-    private val taskRepository: TaskRepository,
-    @Suppress("UNUSED_PARAMETER") private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val taskRepository: TaskRepository
 ) : CoroutineWorker(context, params) {
+
+    constructor(context: Context, params: WorkerParameters) : this(
+        context,
+        params,
+        EntryPointAccessors.fromApplication(context, ReminderWorkerDependencies::class.java)
+            .taskRepository()
+    )
 
     companion object {
         private const val TAG = "ReminderWorker"
@@ -38,7 +44,7 @@ class ReminderWorker @Inject constructor(
         }
 
         // Fetch current task from repository to validate reminder still exists
-        val task = withContext(ioDispatcher) {
+        val task = withContext(Dispatchers.IO) {
             taskRepository.getTaskById(taskId)
         }
 
@@ -99,4 +105,10 @@ class ReminderWorker @Inject constructor(
                 Manifest.permission.POST_NOTIFICATIONS
             ) == PackageManager.PERMISSION_GRANTED
     }
+}
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface ReminderWorkerDependencies {
+    fun taskRepository(): TaskRepository
 }

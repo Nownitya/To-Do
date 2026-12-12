@@ -1,14 +1,26 @@
 package com.nowni.to_do
 
+import android.Manifest
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import androidx.work.ListenableWorker
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkerFactory
+import androidx.work.WorkerParameters
+import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
+import androidx.work.workDataOf
 import com.nowni.to_do.data.local.database.AppDatabase
 import com.nowni.to_do.data.reminder.ReminderScheduler
 import com.nowni.to_do.data.reminder.ReminderSchedulerImpl
+import com.nowni.to_do.data.reminder.ReminderWorker
 import com.nowni.to_do.data.repository.TaskRepositoryImpl
 import com.nowni.to_do.domain.model.Task
 import com.nowni.to_do.domain.model.TaskPriority
@@ -18,6 +30,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.After
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,6 +38,9 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeout
 
 @RunWith(AndroidJUnit4::class)
 class ReminderAndRepositoryInstrumentedTest {
@@ -150,7 +166,7 @@ class ReminderAndRepositoryInstrumentedTest {
 
         scheduler.cancel(taskId)
         val canceledWork = workManager.getWorkInfoById(scheduledWork.id).get(10, TimeUnit.SECONDS)
-        assertEquals(WorkInfo.State.CANCELLED, canceledWork.state)
+        assertEquals(WorkInfo.State.CANCELLED, canceledWork?.state)
     }
 
     @Test
@@ -160,5 +176,72 @@ class ReminderAndRepositoryInstrumentedTest {
         val workInfos = WorkManager.getInstance(context)
             .getWorkInfosForUniqueWork("task_reminder_$taskId").get(10, TimeUnit.SECONDS)
         assertTrue(workInfos.isEmpty())
+    }
+
+    @Test
+    fun workerIgnoresStaleRemindersAndRejectsMissingInput() = runBlocking {
+        val staleTaskId = insertReminder(LocalDateTime.now().minusHours(1))
+        assertEquals(ListenableWorker.Result.success(), reminderWorker(staleTaskId).doWork())
+        assertEquals(ListenableWorker.Result.failure(), reminderWorker(null).doWork())
+    }
+
+    @Test
+    fun workManagerCreatesReminderWorkerForDeletedTask() = runBlocking {
+        val work = OneTimeWorkRequestBuilder<ReminderWorker>()
+            .setInputData(workDataOf("taskId" to Long.MAX_VALUE))
+            .build()
+        val workManager = WorkManager.getInstance(context)
+        workManager.enqueue(work).result.get(10, TimeUnit.SECONDS)
+        val finished = withTimeout(10_000) {
+            workManager.getWorkInfoByIdFlow(work.id).filterNotNull().first { it.state.isFinished }
+        }
+        assertEquals(WorkInfo.State.SUCCEEDED, finished.state)
+    }
+
+    @Test
+    fun workerRetriesDeniedNotificationsThenFailsAtRetryLimit() = runBlocking {
+        assumeTrue(Build.VERSION.SDK_INT >= 33)
+        val taskId = insertReminder(LocalDateTime.now().plusHours(1))
+        assertEquals(ListenableWorker.Result.retry(), reminderWorker(taskId, attempt = 2).doWork())
+        assertEquals(ListenableWorker.Result.failure(), reminderWorker(taskId, attempt = 3).doWork())
+    }
+
+    private suspend fun insertReminder(time: LocalDateTime): Long = repository.insertTask(
+        Task(
+            id = 0L,
+            title = "Reminder probe",
+            description = "",
+            priority = TaskPriority.MEDIUM,
+            isCompleted = false,
+            isImportant = false,
+            dueDate = null,
+            reminderDateTime = time
+        )
+    )
+
+    private fun reminderWorker(taskId: Long?, attempt: Int = 0): ReminderWorker {
+        val deniedContext = object : ContextWrapper(context) {
+            override fun checkPermission(permission: String, pid: Int, uid: Int): Int =
+                if (permission == Manifest.permission.POST_NOTIFICATIONS) {
+                    PackageManager.PERMISSION_DENIED
+                } else {
+                    super.checkPermission(permission, pid, uid)
+                }
+        }
+        return TestListenableWorkerBuilder<ReminderWorker>(context)
+            .setInputData(taskId?.let { workDataOf("taskId" to it) } ?: workDataOf())
+            .setRunAttemptCount(attempt)
+            .setWorkerFactory(object : WorkerFactory() {
+                override fun createWorker(
+                    appContext: Context,
+                    workerClassName: String,
+                    workerParameters: WorkerParameters
+                ): ListenableWorker? = if (workerClassName == ReminderWorker::class.java.name) {
+                    ReminderWorker(deniedContext, workerParameters, repository)
+                } else {
+                    null
+                }
+            })
+            .build()
     }
 }
