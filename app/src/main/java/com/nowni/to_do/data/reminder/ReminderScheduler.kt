@@ -10,28 +10,29 @@ import java.time.Duration
 import java.time.LocalDateTime
 import javax.inject.Inject
 
-class ReminderScheduler @Inject constructor(
+interface ReminderScheduler {
+    fun schedule(taskId: Long, reminderTime: LocalDateTime)
+    fun cancel(taskId: Long)
+}
+
+class ReminderSchedulerImpl @Inject constructor(
     @ApplicationContext private val context: Context
-) {
+) : ReminderScheduler {
 
     private fun workName(taskId: Long) = "task_reminder_$taskId"
 
-    fun schedule(
-        taskId: Long,
-        title: String,
-        reminderTime: LocalDateTime
-    ) {
+    override fun schedule(taskId: Long, reminderTime: LocalDateTime) {
         val delay = Duration.between(
             LocalDateTime.now(),
             reminderTime
         ).toMillis()
 
         if (delay <= 0) return
+
         val workRequest = OneTimeWorkRequestBuilder<ReminderWorker>()
             .setInitialDelay(delay, java.util.concurrent.TimeUnit.MILLISECONDS)
             .setInputData(
                 workDataOf(
-                    "title" to title,
                     "taskId" to taskId
                 )
             )
@@ -45,10 +46,8 @@ class ReminderScheduler @Inject constructor(
             )
     }
 
-    fun cancel(taskId: Long) {
+    override fun cancel(taskId: Long) {
         WorkManager.getInstance(context)
             .cancelUniqueWork(workName(taskId))
     }
-
-
 }

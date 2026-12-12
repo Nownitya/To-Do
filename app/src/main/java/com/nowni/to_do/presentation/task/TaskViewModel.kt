@@ -123,9 +123,9 @@ class TaskViewModel @Inject constructor(
             setLoading(true)
             try {
                 val insertedId = useCase.addTask(task)
-                task.reminderDateTime?.let {
+                task.reminderDateTime?.let { reminderTime ->
                     scheduler.schedule(
-                        taskId = insertedId, title = task.title, reminderTime = it
+                        taskId = insertedId, reminderTime = reminderTime
                     )
                 }
                 _uiEvent.emit(TaskUiEvent.NavigateBack)
@@ -147,9 +147,9 @@ class TaskViewModel @Inject constructor(
                 useCase.updateTask(task)
                 scheduler.cancel(task.id)
 
-                task.reminderDateTime?.let {
+                task.reminderDateTime?.let { reminderTime ->
                     scheduler.schedule(
-                        taskId = task.id, title = task.title, reminderTime = it
+                        taskId = task.id, reminderTime = reminderTime
                     )
                 }
                 _uiEvent.emit(TaskUiEvent.NavigateBack)
@@ -203,9 +203,9 @@ class TaskViewModel @Inject constructor(
                 try {
                     val restoredTaskId = useCase.addTask(task)
 
-                    task.reminderDateTime?.let {
+                    task.reminderDateTime?.let { reminderTime ->
                         scheduler.schedule(
-                            taskId = restoredTaskId, title = task.title, reminderTime = it
+                            taskId = restoredTaskId, reminderTime = reminderTime
                         )
                     }
                     recentlyDeletedTask = null

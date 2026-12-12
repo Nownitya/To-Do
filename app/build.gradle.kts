@@ -19,7 +19,7 @@ android {
         targetSdk {
             version = release(37)
         }
-        versionCode = 1
+        versionCode = 2
         versionName = "0.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -47,10 +47,10 @@ android {
 room {
     schemaDirectory("$projectDir/schemas")
 }
-ksp {
-    arg("dagger.fastInit", "enabled")
-    arg("dagger.hilt.android.internal.disableAndroidSuperclassValidation", "true")
-}
+//ksp {
+//    arg("dagger.fastInit", "enabled")
+//    arg("dagger.hilt.android.internal.disableAndroidSuperclassValidation", "true")
+//}
 
 dependencies {
     implementation(libs.androidx.core.ktx)
@@ -83,6 +83,7 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.hilt.work)
 
     // Room
     implementation(libs.androidx.room.runtime)
@@ -93,6 +94,13 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
 
     testImplementation(libs.junit)
+    testImplementation(libs.androidx.work.testing)
+    testImplementation(libs.androidx.arch.core.testing)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.androidx.work.testing)
+    androidTestImplementation(libs.androidx.arch.core.testing)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

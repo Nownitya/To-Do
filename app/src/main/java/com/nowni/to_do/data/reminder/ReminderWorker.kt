@@ -4,42 +4,99 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.nowni.to_do.core.notification.NotificationHelper
+import com.nowni.to_do.domain.repository.TaskRepository
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class ReminderWorker(
+@HiltWorker
+class ReminderWorker @Inject constructor(
     context: Context,
     params: WorkerParameters,
+    private val taskRepository: TaskRepository,
+    @Suppress("UNUSED_PARAMETER") private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : CoroutineWorker(context, params) {
 
+    companion object {
+        private const val TAG = "ReminderWorker"
+        private const val MAX_RETRY_COUNT = 3
+    }
+
     override suspend fun doWork(): Result {
-
-        val hasPermissions =
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                    ContextCompat.checkSelfPermission(
-                        applicationContext,
-                        Manifest.permission.POST_NOTIFICATIONS
-                    ) == PackageManager.PERMISSION_GRANTED
-
-        if (!hasPermissions) {
+        val taskId = inputData.getLong("taskId", -1L)
+        if (taskId == -1L) {
+            Log.w(TAG, "Invalid taskId in work input")
             return Result.failure()
         }
 
-        val title = inputData.getString("title") ?: "Task Reminder"
-        val taskId = inputData.getLong("taskId", -1L)
+        // Fetch current task from repository to validate reminder still exists
+        val task = withContext(ioDispatcher) {
+            taskRepository.getTaskById(taskId)
+        }
 
+        // Check if task exists and has a valid reminder
+        if (task == null) {
+            Log.i(TAG, "Task $taskId not found, skipping reminder")
+            return Result.success()
+        }
 
+        if (task.reminderDateTime == null) {
+            Log.i(TAG, "Task $taskId has no reminder set, skipping")
+            return Result.success()
+        }
+
+        // Check if reminder time has passed (with small buffer for clock drift)
+        val now = java.time.LocalDateTime.now()
+        val reminderTime = task.reminderDateTime!!
+        if (reminderTime < now.minusMinutes(1)) {
+            Log.i(TAG, "Reminder for task $taskId is in the past, skipping")
+            return Result.success()
+        }
+
+        // Check notification permission
+        val hasPermissions = checkNotificationPermission()
+        if (!hasPermissions) {
+            Log.w(TAG, "Notification permission denied for task $taskId")
+            // Retry if we haven't exceeded max retries
+            val runAttemptCount = runAttemptCount
+            if (runAttemptCount < MAX_RETRY_COUNT) {
+                Log.i(TAG, "Scheduling retry for task $taskId (attempt $runAttemptCount)")
+                return Result.retry()
+            }
+            return Result.failure()
+        }
+
+        // Send notification with current task title
         val notification = NotificationHelper.buildNotification(
             context = applicationContext,
-            title = title,
+            title = task.title,
             taskId = taskId
         )
 
-        NotificationManagerCompat.from(applicationContext)
-            .notify(System.currentTimeMillis().toInt(), notification)
-        return Result.success()
+        try {
+            NotificationManagerCompat.from(applicationContext)
+                .notify(System.currentTimeMillis().toInt(), notification)
+            Log.i(TAG, "Notification sent for task $taskId")
+            return Result.success()
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to send notification for task $taskId", e)
+            return Result.failure()
+        }
+    }
+
+    private fun checkNotificationPermission(): Boolean {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(
+                applicationContext,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
     }
 }

@@ -29,12 +29,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.nowni.to_do.R
 import com.nowni.to_do.core.ui.theme.ToDoTheme
 import com.nowni.to_do.core.utils.COMPLETED_TASK_ALPHA
 import com.nowni.to_do.domain.model.Task
@@ -54,6 +58,11 @@ fun TaskItem(
 
     ) {
     val completedAlpha = if (task.isCompleted) COMPLETED_TASK_ALPHA else 1f
+    val completionLabel = stringResource(R.string.task_completion, task.title)
+    val completionState = stringResource(
+        if (task.isCompleted) R.string.task_completed else R.string.task_pending
+    )
+    val editAction = stringResource(R.string.edit_task_action)
     val textDecoration = if (task.isCompleted) TextDecoration.LineThrough else TextDecoration.None
 
     val dueDateFormatter = DateTimeFormatter.ofPattern("dd MMM yyyy")
@@ -112,18 +121,15 @@ fun TaskItem(
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
                         .semantics {
-                            stateDescription = if (task.isCompleted) {
-                                "Completed"
-                            } else {
-                                "Pending"
-                            }
+                            contentDescription = completionLabel
+                            stateDescription = completionState
                         }, checked = task.isCompleted, onCheckedChange = { onToggleTask(task.id) })
                 Column(
                     modifier = Modifier
                         .padding(start = 12.dp, end = 8.dp)
                         .fillMaxWidth()
                         .weight(1f)
-                        .clickable(onClickLabel = "Open task") {
+                        .clickable(onClickLabel = editAction, role = Role.Button) {
                             onTaskClick(task.id)
                         }, verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -233,7 +239,7 @@ fun TaskItem(
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Delete ${task.title}",
+                    contentDescription = stringResource(R.string.delete_task_action, task.title),
                     tint = MaterialTheme.colorScheme.error
                 )
             }

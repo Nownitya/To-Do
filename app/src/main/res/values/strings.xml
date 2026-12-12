@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">To-Do</string>
+    <string name="task_reminder_notification">Task reminder</string>
+    <string name="task_editor_loading">Loading task…</string>
+    <string name="task_editor_unavailable">Task unavailable</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="search_tasks">Search tasks</string>
+    <string name="close_search">Close search</string>
+    <string name="task_completion">Completion for %1$s</string>
+    <string name="task_completed">Completed</string>
+    <string name="task_pending">Pending</string>
+    <string name="edit_task_action">Edit task</string>
+    <string name="delete_task_action">Delete %1$s</string>
+    <string name="due_date">Due date</string>
+    <string name="no_due_date">No due date</string>
+    <string name="reminder_date_time">Reminder date and time</string>
+    <string name="select_reminder_time">Select reminder time</string>
+    <string name="privacy_policy_url" translatable="false">https://nownitya.github.io/To-Do/privacy.html</string>
 </resources>
