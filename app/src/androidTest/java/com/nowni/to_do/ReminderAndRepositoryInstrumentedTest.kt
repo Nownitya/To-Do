@@ -186,6 +186,13 @@ class ReminderAndRepositoryInstrumentedTest {
     }
 
     @Test
+    fun workerProcessesReminderDelayedByBackgroundScheduling() = runBlocking {
+        assumeTrue(Build.VERSION.SDK_INT >= 33)
+        val taskId = insertReminder(LocalDateTime.now().minusMinutes(2))
+        assertEquals(ListenableWorker.Result.retry(), reminderWorker(taskId).doWork())
+    }
+
+    @Test
     fun workManagerCreatesReminderWorkerForDeletedTask() = runBlocking {
         val work = OneTimeWorkRequestBuilder<ReminderWorker>()
             .setInputData(workDataOf("taskId" to Long.MAX_VALUE))

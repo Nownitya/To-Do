@@ -17,6 +17,7 @@ import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
 
 class ReminderWorker internal constructor(
     context: Context,
@@ -34,6 +35,7 @@ class ReminderWorker internal constructor(
     companion object {
         private const val TAG = "ReminderWorker"
         private const val MAX_RETRY_COUNT = 3
+        private const val MAX_DELIVERY_DELAY_MINUTES = 15L
     }
 
     override suspend fun doWork(): Result {
@@ -54,16 +56,15 @@ class ReminderWorker internal constructor(
             return Result.success()
         }
 
-        if (task.reminderDateTime == null) {
+        val reminderTime = task.reminderDateTime
+        if (reminderTime == null) {
             Log.i(TAG, "Task $taskId has no reminder set, skipping")
             return Result.success()
         }
 
-        // Check if reminder time has passed (with small buffer for clock drift)
-        val now = java.time.LocalDateTime.now()
-        val reminderTime = task.reminderDateTime!!
-        if (reminderTime < now.minusMinutes(1)) {
-            Log.i(TAG, "Reminder for task $taskId is in the past, skipping")
+        // Android may defer background work beyond the requested reminder time.
+        if (reminderTime.isBefore(LocalDateTime.now().minusMinutes(MAX_DELIVERY_DELAY_MINUTES))) {
+            Log.i(TAG, "Reminder for task $taskId is too old, skipping")
             return Result.success()
         }
 
