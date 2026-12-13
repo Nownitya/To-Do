@@ -28,11 +28,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nowni.to_do.R
 import com.nowni.to_do.domain.model.Task
 import com.nowni.to_do.domain.model.TaskPriority
 import com.nowni.to_do.presentation.task.TaskEvent
@@ -79,14 +82,14 @@ fun AddEditTaskScreen(
 
     val existingTask = taskId?.let(viewModel::getTaskFromState)
 
-    var isInitialized by remember(taskId) { mutableStateOf(false) }
+    var isInitialized by rememberSaveable(taskId) { mutableStateOf(taskId == null) }
 
-    var title by remember { mutableStateOf("") }
-    var description by remember { mutableStateOf("") }
-    var priority by remember { mutableStateOf(TaskPriority.MEDIUM) }
-    var dueDate by remember { mutableStateOf<LocalDate?>(null) }
-    var reminderEnabled by remember { mutableStateOf(false) }
-    var reminderDateTime by remember { mutableStateOf<LocalDateTime?>(null) }
+    var title by rememberSaveable(taskId) { mutableStateOf("") }
+    var description by rememberSaveable(taskId) { mutableStateOf("") }
+    var priority by rememberSaveable(taskId) { mutableStateOf(TaskPriority.MEDIUM) }
+    var dueDate by rememberSaveable(taskId) { mutableStateOf<LocalDate?>(null) }
+    var reminderEnabled by rememberSaveable(taskId) { mutableStateOf(false) }
+    var reminderDateTime by rememberSaveable(taskId) { mutableStateOf<LocalDateTime?>(null) }
 
     val isEditMode = taskId != null
     val screenTitle = if (isEditMode) "Edit Task" else "Add Task"
@@ -103,7 +106,7 @@ fun AddEditTaskScreen(
 
 
 
-    LaunchedEffect(existingTask) {
+    LaunchedEffect(taskId, existingTask) {
         if (!isInitialized) {
             existingTask?.let {
                 title = it.title
@@ -131,6 +134,16 @@ fun AddEditTaskScreen(
         },
 
         content = { paddingValues ->
+            if (!isInitialized) {
+                Text(
+                    text = stringResource(
+                        if (state.isLoading || existingTask != null) R.string.task_editor_loading
+                        else R.string.task_editor_unavailable
+                    ),
+                    modifier = Modifier.padding(paddingValues).padding(16.dp)
+                )
+                return@Scaffold
+            }
             Column(
                 modifier = Modifier
                     .padding(paddingValues)
@@ -195,7 +208,7 @@ fun AddEditTaskScreen(
 //                    Spacer(Modifier.weight(1f))
                 }
                 SaveTaskButton(
-                    enabled = title.isNotBlank(), onClick = {
+                    enabled = title.isNotBlank() && (!isEditMode || existingTask != null), onClick = {
                         val task = Task(
                             id = existingTask?.id ?: 0L,
                             title = title.trim(),

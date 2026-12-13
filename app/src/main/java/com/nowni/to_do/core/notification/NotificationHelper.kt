@@ -6,7 +6,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.service.autofill.Validators.or
 import androidx.core.app.NotificationCompat
 import com.nowni.to_do.MainActivity
 import com.nowni.to_do.R
@@ -45,12 +44,18 @@ object NotificationHelper {
                     PendingIntent.FLAG_IMMUTABLE
         )
 
-        return NotificationCompat.Builder(context, CHANNEL_ID)
-            .setContentTitle("Reminder")
+        val reminderLabel = context.getString(R.string.task_reminder_notification)
+        val publicNotification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setContentTitle(reminderLabel)
+            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .build()
 
+        return NotificationCompat.Builder(context, CHANNEL_ID)
+            .setContentTitle(reminderLabel)
             .setContentText(title).setSmallIcon(R.drawable.ic_launcher_foreground)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(publicNotification)
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
             .build()

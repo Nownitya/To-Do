@@ -1,9 +1,12 @@
 package com.nowni.to_do.presentation.task.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -15,8 +18,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nowni.to_do.BuildConfig
+import com.nowni.to_do.R
 import com.nowni.to_do.domain.model.ThemeMode
 import com.nowni.to_do.presentation.task.ui.component.SettingsSection
 import com.nowni.to_do.presentation.task.ui.component.ThemeSection
@@ -29,6 +36,9 @@ fun SettingsScreen(
     onBack: () -> Unit
 
 ) {
+    val uriHandler = LocalUriHandler.current
+    val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -49,7 +59,8 @@ fun SettingsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
+                .padding(paddingValues)
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             SettingsSection(title = "Appearance")
@@ -77,6 +88,13 @@ fun SettingsScreen(
                 supportingContent = {
                     Text(BuildConfig.VERSION_NAME)
                 }
+            )
+
+            ListItem(
+                modifier = Modifier.clickable(role = Role.Button) {
+                    uriHandler.openUri(privacyPolicyUrl)
+                },
+                headlineContent = { Text(stringResource(R.string.privacy_policy)) }
             )
         }
     }
