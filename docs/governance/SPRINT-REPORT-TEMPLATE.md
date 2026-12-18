@@ -1,0 +1,88 @@
+# Sprint NN · <Sprint Name>
+
+> **Status:** In Progress | Complete | Blocked  
+> **Current Phase:** `TODO-NNPP` — <Phase Name>  
+> **References:** [Sprint plan](../../private-docs/audits/2026-12-10-remediation-plan.md) · [Standards audit](../../private-docs/audits/2026-12-10-ai-standards.md) · [This template](SPRINT-REPORT-TEMPLATE.md)
+
+The sprint plan and standards audit are available in local checkouts containing the Git-ignored `private-docs/` directory. When copying this template to `private-docs/audits/`, adjust its relative links to the new location.
+
+---
+
+## Phase Progress
+
+| Phase | Stories (Phase-Scoped) | Status | Observable Exit |
+|-------|------------------------|--------|-----------------|
+| `TODO-NN01` · <Name> | `TODO-NN01-01`–`TODO-NN01-NN` | Planned / In Progress / Complete | <One-sentence observable outcome> |
+| `TODO-NN02` · <Name> | `TODO-NN02-01`–`TODO-NN02-NN` | Planned | <...> |
+
+> **Note**: Legacy global IDs (`TODO-0001`–`TODO-0022`) are mapped in the [Story Ledger](SPRINT-AND-PHASE-RULES.md#story-ledger-legacy--phase-scoped-mapping).
+
+---
+
+## Evidence Carried Forward
+
+| Surface | Last Verified Result | Outstanding |
+|---------|----------------------|-------------|
+| Local build and tests | <Command + pass/fail + counts> | <What remains> |
+| Android emulator | <API, variant, test result> | <...> |
+| Hosted CI | <Workflow name + run link or "not configured"> | <...> |
+| Physical device | <Device, API, app ID, date, key results> | <...> |
+
+---
+
+## TODO-NN01 · <Phase Name>
+
+**Phase Exit** · <Observable condition that closes this phase>
+
+### `TODO-NNPP-NN` · <Story Title>  (Legacy: `TODO-NNNN`)
+
+- **Work** · <What was implemented>
+- **Acceptance** · <Criteria from plan>
+- **Evidence** · <sim/build/device/play> — <command/output/device/log>
+
+---
+
+### Build Checks
+
+- `./gradlew testDebugUnitTest` — <pass/fail, N tests>
+- `./gradlew assembleDebug` — <pass/fail, APK path>
+- `./gradlew assembleRelease` — <pass/fail, AAB path, SHA-256>
+- `./gradlew lintDebug` — <pass/fail, errors/warnings>
+- `./gradlew lintRelease` — <pass/fail, errors/warnings>
+
+### Device Checks
+
+- **<Device> (API <NN>) — <Date IST>** — <App ID> — <Variant>
+  - <Test description> — <Result>
+  - <Screenshots/logs path>
+
+### Open Checks
+
+| Check | Owner | Evidence Needed |
+|-------|-------|-----------------|
+| <Description> | <Name> | <Specific artifact or observation> |
+
+### Exit Declaration
+
+> **Phase `TODO-NN01` is Closed** — all stories meet acceptance, gates pass, evidence recorded.  
+> *or*  
+> **Phase `TODO-NN01` Deferred to Sprint N(N+1)** — <reason>, owner <name>, needs <evidence>.
+
+---
+
+## Closeout (Sprint Level)
+
+**Sprint DoD** · All phases closed, gates pass, owner authorization for publication (if applicable).
+
+**Candidate Commit** · `<git sha>`  
+**Release AAB SHA-256** · `<hash>` (version code `<N>`, signed/unsigned)  
+**QA APK SHA-256** · `<hash>` (suffix `<.qa>`, version code `<N>`)
+
+**Deferred to Sprint N(N+1)**:
+- `TODO-NNPP-NN` — <reason>, owner <name>
+
+**Sprint NN is Closed / Remains Open.**
+
+---
+
+*Template version 1.0.0 — copy to `private-docs/audits/sprint-NN-report.md` at sprint start*
