@@ -24,7 +24,7 @@ ___
 
 | Settings                      | Notification                               | Highlighted Task                      |
 |-------------------------------|--------------------------------------------|---------------------------------------|
-| ![](screenshots/settings.png) | ![](screenshots/reminder_notification.png) | ![](screenshots/highlighted_task.png) |
+| ![](screenshots/settings.png) | ![](screenshots/notification.png) | ![](screenshots/highlighted_task.png) |
 ___
 ## Installation
 
@@ -32,9 +32,11 @@ ___
    ```bash
    git clone https://github.com/Nownitya/To-Do
    ```
-2. Open the project in Android Studio (Ladybug or newer).
+2. Open the project in an Android Studio version compatible with AGP 9.1.1. Install JDK 21 and Android SDK 37 (minimum device API 26).
 3. Sync the project with Gradle files.
 4. Run the app on an emulator or physical device.
+
+From the repository root, run `./gradlew :app:assembleDebug :app:testDebugUnitTest` on macOS/Linux or `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` on Windows. See the [build guide](docs/BUILD-GUIDE.md) for installation, release, lint and connected tests.
 ___
 
 ## Features
@@ -122,6 +124,17 @@ ___
 * Modern Android development using Jetpack Compose
 ___
 
+## Documentation
+
+| Area | Documents |
+|---|---|
+| Getting started | [Build guide](docs/BUILD-GUIDE.md), [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md) |
+| Product | [Business requirements](BRD.md), [PRD](PRD.md), [Features](FEATURES.md), [Roadmap](ROADMAP.md), [Design](DESIGN.md) |
+| Engineering | [Architecture](ARCHITECTURE.md), [Technical requirements](TRD.md), [Software requirements](SRD.md), [Data model](DATA-MODEL.md), [ADRs](adr/README.md) |
+| Governance | [Agents](AGENTS.md), [Rules](docs/governance/RULES.md), [Branching](BRANCHING.md), [Sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md), [Glossary](GLOSSARY.md), [Memory](MEMORY.md) |
+| Delivery and quality | [Tasks](TASKS.md), [Implementation status](IMPLEMENTATION-STATUS.md), [Test strategy](docs/testing/TEST-STRATEGY.md), [Sprint closeout](docs/reports/SPRINT-CLOSEOUT-REPORT.md), [Milestone verification](docs/reports/MILESTONE-VERIFICATION.md) |
+| Security | [Reporting policy](SECURITY.md), [Security architecture](docs/security/SECURITY.md) |
+
 ## Version History
 
 ### v0.8
@@ -129,6 +142,8 @@ ___
 * Notification navigation
 * Auto-scroll to reminder task
 * Task highlight animation
+
+The source now contains version code 3 candidate fixes. See [CHANGELOG.md](CHANGELOG.md) and [implementation status](IMPLEMENTATION-STATUS.md) for candidate verification and pending distribution work.
 
 ### v0.7
 
@@ -165,7 +180,7 @@ ___
 
 * Statistics dashboard
 * Data export/import
-* Backup & restore
+* Explicit export/restore workflows beyond existing Android system backup
 * Home screen widgets
 * Multi-module architecture
 * Cloud synchronization
@@ -184,6 +199,8 @@ Android Developer
 ___
 
 ## License
+
+Distributed under the [Apache License 2.0](LICENSE).
 
 ```text
 Copyright 2026 Nownitya Sharma

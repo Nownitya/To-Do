@@ -20,6 +20,8 @@
 
 **Branch/PR naming:** `codex/TODO-NNPP-<slug>` (e.g., `codex/TODO-0101-baseline`). PR title: `TODO-NNPP — <Phase Name>`.
 
+Maintain the public [roadmap](../../ROADMAP.md) and [task ledger](../../TASKS.md) using these IDs. Keep execution details and sensitive evidence in the private living report. See [Branching and Release Workflow](../../BRANCHING.md).
+
 ---
 
 ## 2. Sprint Lifecycle
@@ -140,6 +142,10 @@ Distinguish and label evidence in reports:
 | **Play** | `play` | Play Console screenshots, bundle SHA-256, tester feedback |
 
 Record **device, API level, application ID, date (IST), and build variant** for every device check.
+
+For the Layer 15 sprint/release review, record the candidate revision, expected and observed outcomes, evidence, finding, owner and re-review status. Review product, interaction, architecture, QA and release governance perspectives at planning, before/after task execution and integrated phase closeout. If council review is used, record each seat's GREEN/HOLD decision and rationale; missing required evidence or a HOLD keeps the gate open.
+
+The public [implementation status](../../IMPLEMENTATION-STATUS.md), [sprint closeout summary](../reports/SPRINT-CLOSEOUT-REPORT.md) and [milestone verification](../reports/MILESTONE-VERIFICATION.md) should reflect recorded outcomes without disclosing private evidence. A locally verified build does not establish publication. Record release decision, candidate, included phases, rollback target and post-publication evidence with owner approval.
 
 ---
 

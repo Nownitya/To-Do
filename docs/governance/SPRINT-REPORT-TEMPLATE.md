@@ -28,6 +28,14 @@ The sprint plan and standards audit are available in local checkouts containing 
 | Hosted CI | <Workflow name + run link or "not configured"> | <...> |
 | Physical device | <Device, API, app ID, date, key results> | <...> |
 
+## Candidate and Review Evidence
+
+| Phase/gate | Candidate | Check and environment | Expected / observed result | Evidence | Finding, owner and re-review |
+| --- | --- | --- | --- | --- | --- |
+| `TODO-NNPP` | <commit / artifact> | <check, device or environment> | <expected / observed> | <report or link> | <owner and status> |
+
+When using council review, record each seat (product, interaction, architecture, QA and release governance), GREEN/HOLD decision and rationale against the candidate. Re-review changed candidates.
+
 ---
 
 ## TODO-NN01 · <Phase Name>
@@ -82,6 +90,14 @@ The sprint plan and standards audit are available in local checkouts containing 
 - `TODO-NNPP-NN` — <reason>, owner <name>
 
 **Sprint NN is Closed / Remains Open.**
+
+## Release Record (when applicable)
+
+| Version/tag | Verified commit | Included phases | Build and verification | Owner decision | Rollback target | Published smoke results |
+| --- | --- | --- | --- | --- | --- | --- |
+| <version> | <commit> | <phase IDs> | <evidence> | <pending/approved> | <candidate or recovery plan> | <result or pending> |
+
+Record publication separately from sprint closeout. Retain account-specific links, signing information and confidential evidence in the ignored living report.
 
 ---
 
