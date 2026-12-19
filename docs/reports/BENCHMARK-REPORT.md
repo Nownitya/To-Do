@@ -7,7 +7,7 @@
 | Candidate / environment | Recorded measurement or observation | Interpretation |
 |---|---|---|
 | Earlier Play v2 candidate, API 37 emulator | First background reminder ran 62 seconds late and was skipped | Scheduling latency can exceed the original delivery window; a single observation is not a latency distribution |
-| Local v3 candidate, API 37 emulator | 16,384-byte page size; 13/14 instrumented tests passed | Compatibility/functional verification on 16 KB environment, not a speed benchmark |
+| Local API 37 emulator | 16,384-byte page size; functional results in [milestone verification](MILESTONE-VERIFICATION.md) | Compatibility environment, not a speed benchmark |
 | Current search implementation | 300 ms configured debounce | Code-defined delay, not measured search response time |
 | Current reminder worker | 15-minute grace period | Code-defined late-delivery limit, not an observed SLA |
 
@@ -18,7 +18,7 @@ The detailed source evidence remains in ignored `private-docs/`. Previous result
 | Scenario | Proposed procedure | Measurement |
 |---|---|---|
 | Cold/warm startup | Run repeated launches on a release-equivalent build with consistent device state | Time to initial display and fully usable list; report median and tail |
-| Task list/search | Seed synthetic datasets of 100, 1,000 and 10,000 tasks; repeat search, sort and scroll | Query/UI response time, frame timing, memory usage |
+| Task list/search | Seed synthetic datasets of 100, 1,000 and 10,000 tasks; repeat visible search/default ordering and scroll, exercise alternative sort queries separately | Query/UI response time, frame timing, memory usage |
 | Editor and large screen | Repeat add/edit with keyboard, large font and resized supported windows | Clipping or unreachable actions, interaction/frame timing |
 | Reminder delivery | Schedule synthetic tasks in foreground/background under documented power conditions | Actual minus requested delivery time, skipped/duplicate count, navigation result |
 | Regression comparison | Run identical scenarios on baseline and changed commit, same build variant/device | Before/after measurements with sample count and limitations |

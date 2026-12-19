@@ -2,9 +2,9 @@
 
 > **Status:** In Progress | Complete | Blocked  
 > **Current Phase:** `TODO-NNPP` — <Phase Name>  
-> **References:** [Sprint plan](../../private-docs/audits/2026-12-10-remediation-plan.md) · [Standards audit](../../private-docs/audits/2026-12-10-ai-standards.md) · [This template](SPRINT-REPORT-TEMPLATE.md)
+> **References:** [Roadmap](../../docs/product-scope/ROADMAP.md) · [Task ledger](../../docs/governance/TASKS.md) · [This template](../../docs/governance/SPRINT-REPORT-TEMPLATE.md)
 
-The sprint plan and standards audit are available in local checkouts containing the Git-ignored `private-docs/` directory. When copying this template to `private-docs/audits/`, adjust its relative links to the new location.
+Add sprint-specific private evidence paths as applicable. This template's public links also resolve when copied into `private-docs/audits/`.
 
 ---
 
@@ -15,7 +15,7 @@ The sprint plan and standards audit are available in local checkouts containing 
 | `TODO-NN01` · <Name> | `TODO-NN01-01`–`TODO-NN01-NN` | Planned / In Progress / Complete | <One-sentence observable outcome> |
 | `TODO-NN02` · <Name> | `TODO-NN02-01`–`TODO-NN02-NN` | Planned | <...> |
 
-> **Note**: Legacy global IDs (`TODO-0001`–`TODO-0022`) are mapped in the [Story Ledger](SPRINT-AND-PHASE-RULES.md#story-ledger-legacy--phase-scoped-mapping).
+> **Note**: Legacy global IDs (`TODO-0001`–`TODO-0022`) are mapped in the [Story Ledger](../../docs/governance/SPRINT-AND-PHASE-RULES.md#story-ledger-legacy--phase-scoped-mapping).
 
 ---
 
@@ -34,7 +34,7 @@ The sprint plan and standards audit are available in local checkouts containing 
 | --- | --- | --- | --- | --- | --- |
 | `TODO-NNPP` | <commit / artifact> | <check, device or environment> | <expected / observed> | <report or link> | <owner and status> |
 
-When using council review, record each seat (product, interaction, architecture, QA and release governance), GREEN/HOLD decision and rationale against the candidate. Re-review changed candidates.
+Record council decisions at planning, before and after task work and integrated phase closeout. Record each seat (product, interaction, architecture, QA and release governance), GREEN/HOLD decision and rationale against the candidate. Re-review changed candidates and record missing evidence.
 
 ---
 
@@ -54,7 +54,8 @@ When using council review, record each seat (product, interaction, architecture,
 
 - `./gradlew testDebugUnitTest` — <pass/fail, N tests>
 - `./gradlew assembleDebug` — <pass/fail, APK path>
-- `./gradlew assembleRelease` — <pass/fail, AAB path, SHA-256>
+- `./gradlew assembleRelease` — <pass/fail, APK path, SHA-256>
+- `./gradlew bundleRelease` — <pass/fail, AAB path, SHA-256, when applicable>
 - `./gradlew lintDebug` — <pass/fail, errors/warnings>
 - `./gradlew lintRelease` — <pass/fail, errors/warnings>
 
@@ -101,4 +102,4 @@ Record publication separately from sprint closeout. Retain account-specific link
 
 ---
 
-*Template version 1.0.0 — copy to `private-docs/audits/sprint-NN-report.md` at sprint start*
+*Template version 1.1.0 — copy to `private-docs/audits/sprint-NN-report.md` at sprint start*

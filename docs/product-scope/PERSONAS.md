@@ -16,7 +16,7 @@ These archetypes are product hypotheses derived from existing To-Do features. Th
 - **Goal:** Know what is due and receive a useful reminder.
 - **Pain points:** Confusing date/reminder controls, delayed or obsolete notifications, sensitive titles visible publicly.
 - **Scenario:** Set a due date and future reminder, edit or cancel it, then open the intended task from a valid notification.
-- **Acceptance:** Distinct due date and reminder fields, appropriate best-effort behavior and private public notification content. Covers PR-03–PR-05.
+- **Acceptance:** Distinct due date and reminder fields, appropriate best-effort behavior and generic public notification text. Covers PR-03–PR-05.
 
 ## P-03 — Offline and privacy-aware user
 

@@ -10,11 +10,11 @@ See [PERSONAS.md](PERSONAS.md) for hypothesized user contexts and validation sce
 
 | ID | Requirement | Acceptance |
 |---|---|---|
-| PR-01 | Create, edit and delete tasks | Valid task changes persist and appear in the list; blank title is rejected; cancel leaves stored data intact |
-| PR-02 | Complete tasks and undo deletion | Completion can toggle; undo restores the recently deleted task |
-| PR-03 | Organize and retrieve | Search matches title or description; sort options and priority/due-date fields work |
-| PR-04 | Configure reminders | A future reminder schedules work, edits replace it and deletion cancels it; stale/missing work should not generate misleading notifications |
-| PR-05 | Open reminders | A notification targets the task and reveals it when available; public lock-screen text omits the title |
+| PR-01 | Create, edit and delete tasks | Valid task changes persist and appear in the list; editor rejects blank title, limits title/description to 100/500 characters and cancel leaves stored data intact |
+| PR-02 | Complete tasks and undo deletion | Completion can toggle; the undo snackbar restores the most recently deleted task while held in the ViewModel |
+| PR-03 | Organize and retrieve | Search matches title or description; default list ordering and priority/due-date fields work. Alternative selectable sorting is not an exposed current feature |
+| PR-04 | Configure reminders | A future reminder schedules work, edits replace it and deletion cancels it; stale/missing work should not generate misleading notifications; failures should be recoverable without creating duplicate tasks |
+| PR-05 | Open reminders | A notification targets the task and highlights it when available in the home list; the public representation omits the title. Filtered/other destinations require verification |
 | PR-06 | Preserve drafts | Add/edit fields survive supported Activity recreation and are isolated by task identity |
 | PR-07 | Personalize appearance | System, light and dark selections persist; Settings shows version and privacy link |
 | PR-08 | Support accessible interaction | Core controls have meaningful semantics and remain reachable with TalkBack, large text and keyboard |

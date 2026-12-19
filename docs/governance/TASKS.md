@@ -18,12 +18,12 @@ Use phase-scoped story IDs from the [sprint rules](SPRINT-AND-PHASE-RULES.md). T
 | TODO-0202-01 | Backup and restore | Scope and prior restore checks recorded; closed |
 | TODO-0202-02 | 16 KB/dependency check | Prior compatibility checks recorded; closed |
 | TODO-0202-03 | Signed AAB | Signed candidate and hash recorded; closed |
-| TODO-0203-01 | Internal testing | Open — verify v3 Play install, delayed reminder and upgrade retention |
+| TODO-0203-01 | Internal testing | Open — verify v3 Play install, delayed reminder and upgrade retention; coordinate TalkBack retest for candidate |
 | TODO-0203-02 | Production access decision | Recorded complete |
 | TODO-0301-01 | Listing verification | Planned — verify declarations, assets and selected candidate |
 | TODO-0301-02 | Production submission | Planned — owner approval, review and public install |
 | TODO-0401-01 | Schema export and migration | Planned — track version-1 schema and retained-data upgrade test |
-| TODO-0401-02 | README/release docs | Documentation prepared; phase closeout and review pending |
+| TODO-0401-02 | README/release docs | Layer 15 documentation prepared and audited; phase closeout and required verification pending |
 | TODO-0401-03 | Large-screen measurement | Planned — profile and address demonstrated layout/performance issues |
 
 Conditional advertising work has no new phase/story ID until approved. See [ROADMAP.md](../product-scope/ROADMAP.md) and [implementation status](../execution/IMPLEMENTATION-STATUS.md). Sprint tracker is maintained in governance; supporting checks belong to the relevant story instead of receiving duplicate IDs.

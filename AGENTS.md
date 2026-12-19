@@ -1,102 +1,41 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+## Project structure
 
-To-Do is a single-module Android app built with Kotlin, Jetpack Compose, and Material 3. Production code lives in `app/src/main/java/com/nowni/to_do/`.
+To-Do is a single-module Android app (`com.nowni.to_do`) using Kotlin, Jetpack Compose and Material 3. Production source is under `app/src/main/java/com/nowni/to_do/`.
 
-- `presentation/` contains screens, ViewModels, navigation, and theme state.
-- `domain/` contains task models, repository interfaces, and use cases.
-- `data/` implements Room persistence, repositories, DataStore preferences, and WorkManager reminders.
-- `core/` contains shared UI, Hilt dependency injection, notifications, permissions, and utilities.
-- Android resources are in `app/src/main/res/`, unit tests in `app/src/test/`, instrumented tests in `app/src/androidTest/`, and README images in `screenshots/`.
+- `presentation/` — screens, ViewModels, navigation and UI state.
+- `domain/` — models, use cases and repository contracts.
+- `data/` — Room, repositories, DataStore and WorkManager reminders.
+- `core/` — Hilt, shared UI, notifications, permissions and utilities.
+- `app/src/main/res/`, `app/src/test/`, `app/src/androidTest/` — resources, JVM tests and instrumented tests.
 
-## Build, Test, and Development Commands
+## Build and verify
 
-Use Android Studio with JDK 21 and Android SDK 37 installed. The minimum supported device API is 26. Run these commands from the repository root using `./gradlew` on macOS/Linux or `.\gradlew.bat` on Windows.
+Use JDK 21, Android SDK 37 and the Gradle wrapper. Run `./gradlew` on macOS/Linux or `.\gradlew.bat` on Windows. Java target is 17; minimum device API is 26. The [build guide](docs/operations/BUILD-GUIDE.md) covers setup, commands and artifact paths; the [technical requirements](docs/architecture-engineering/TRD.md) list toolchain versions.
 
-- `:app:assembleDebug` builds the debug APK.
-- `:app:installDebug` installs the app on a connected device or emulator.
-- `:app:testDebugUnitTest` runs local JVM tests.
-- `:app:connectedDebugAndroidTest` runs instrumented tests on a device.
-- `:app:lintDebug :app:lintRelease` runs Android lint for both variants.
-- `:app:assembleRelease :app:bundleRelease` builds the optimized release APK and app bundle.
+```sh
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:lintRelease
+./gradlew :app:assembleDebug :app:assembleRelease :app:bundleRelease
+./gradlew :app:connectedDebugAndroidTest
+```
 
-**Required verification gates per phase (from Sprint Rules):**
-- Unit tests: `./gradlew testDebugUnitTest`
-- Debug build: `./gradlew assembleDebug`
-- Release build: `./gradlew assembleRelease`
-- Lint (debug): `./gradlew lintDebug` (0 errors required)
-- Lint (release): `./gradlew lintRelease` (0 errors required)
-- Device verification: Physical/emulator test per phase exit
+Use behavior-based test names such as `calculateDelay_returnsCorrectMillis`. Target changed behavior and preserve existing callers. Follow [test strategy](docs/testing/TEST-STRATEGY.md) for CI, emulator and manual TalkBack verification. Phase closeout requires all gates in the [sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md), including zero lint errors and applicable device evidence.
 
-## Key Versions & Tooling
+## Engineering rules
 
-| Component | Version |
-|-----------|---------|
-| AGP | 9.1.1 |
-| Kotlin | 2.3.20 |
-| KSP | 2.3.6 |
-| Compile/Target SDK | 37 |
-| Min SDK | 26 |
-| Gradle Wrapper | 9.4.0 |
-| JVM Target | 17 |
+Follow [repository rules](docs/governance/RULES.md) for four-space Kotlin formatting, architecture, privacy, data integrity and verification. Important implementation constraints are documented in [architecture](docs/architecture-engineering/ARCHITECTURE.md), [data model](docs/architecture-engineering/DATA-MODEL.md) and [technical design](docs/architecture-engineering/TSD.md).
 
-Dependencies declared in `gradle/libs.versions.toml`. Compose BOM: `2026.03.00`.
+- Hilt and Room use KSP. Use Navigation 3 typed keys; current navigation is single-pane.
+- Room schema export is disabled despite the configured `app/schemas/` directory. Establish the baseline and migration coverage before a schema change.
+- Preserve local data through reminder scheduling failures. WorkManager runs best effort; use the current task and permission state.
+- Release R8/shrinking is enabled. Verify worker creation in release builds when modifying shrink rules.
+- Keep credentials, signing keys, private task data, generated outputs, and `private-docs/` out of commits.
 
-## Architecture & Key Patterns
+## Workflow and documentation
 
-- **Clean Architecture**: Presentation uses domain use cases and repository contracts. Data provides Room, DataStore and WorkManager implementations; domain code remains independent of these implementations.
-- **DI**: Hilt (modules in `core/di/`)
-- **Database**: Room with KSP; schema export directory configured at `app/schemas/`, but `AppDatabase` currently disables export. Baseline and migration coverage are tracked in TODO-0401-01.
-- **Preferences**: DataStore Preferences (theme mode)
-- **Background**: WorkManager with CoroutineWorker for reminders
-- **Navigation**: Navigation 3 with a single back stack; adaptive navigation dependency is available. Large-screen behavior is pending measurement.
-- **Serialization**: Kotlinx Serialization for Navigation 3 type-safe args
-- **ProGuard/R8**: Enabled for release (`isMinifyEnabled = true`, `isShrinkResources = true`)
+Use [sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md), [task ledger](docs/governance/TASKS.md) and [branching workflow](docs/governance/BRANCHING.md). Phase IDs follow `TODO-NNPP` and story IDs `TODO-NNPP-NN`. Branches use `codex/TODO-NNPP-<slug>`. Write descriptive commits with applicable story IDs. PRs include scope, acceptance/results, issues and screenshots for UI changes. Obtain owner approval before release publication.
 
-## Testing Guidelines
+The [implementation status](docs/execution/IMPLEMENTATION-STATUS.md) contains current evidence and gaps. Maintain categorized specifications under `docs/`, with the [README index](README.md#documentation) as the navigation entry point. Private living reports belong under `private-docs/audits/`. Update impacted documents and record unresolved checks accurately. Run Graphify when significant source structure changes, per sprint rules.
 
-Use JUnit 4 for JVM tests and AndroidJUnitRunner with Compose UI, Espresso, and WorkManager testing utilities for device tests. Name tests after behavior, for example `calculateDelay_returnsCorrectMillis`. Cover task persistence, reminders, permission handling, and UI regressions as applicable. No numerical coverage threshold is configured. CI runs builds, lint, unit tests, and API 35 instrumented regressions. Verify TalkBack manually when relevant.
-
-**Test structure:**
-- Unit: `app/src/test/` (ReminderWorkerTest, ReminderSchedulerTest)
-- Instrumented: `app/src/androidTest/` (TalkBackWalkthrough, ReminderAndRepositoryInstrumentedTest, TaskPrivacyAndDraftTest)
-
-See [Test Strategy](docs/testing/TEST-STRATEGY.md) for the CI/device split, coverage expectations and evidence requirements.
-
-## Commit & Pull Request Guidelines
-
-Write concise, descriptive commit subjects, following examples such as `Refactor task queries to Room-based search and sorting`. Include the issue or phase ID when applicable. PRs should describe changes, link related issues, summarize verification, and include screenshots for UI changes. Follow the sprint naming and closeout rules in `docs/governance/SPRINT-AND-PHASE-RULES.md` when available. Keep local configuration, private documentation, signing keys, and generated build outputs out of commits.
-
-**Branch/PR naming:** `codex/TODO-NNPP-<slug>` (e.g., `codex/TODO-0101-baseline`). PR title: `TODO-NNPP — <Phase Name>`.
-
-## Sprint & Phase Workflow (from SPRINT-AND-PHASE-RULES.md)
-
-- **Phase IDs**: `TODO-NNPP` (e.g., `TODO-0101`, `TODO-0201`)
-- **Story IDs**: `TODO-NNPP-NN` — phase-scoped, two-digit sequence within phase
-- **Definition of Done**: 100% of phase exit condition passes; all required gates pass
-- **Closeout**: Update living report in `private-docs/audits/sprint-NN-report.md`, run `graphify` to sync knowledge graph
-
-## Common Gotchas
-
-- **KSP not KAPT**: Room and Hilt use KSP (`ksp(libs.androidx.room.compiler)`, `ksp(libs.hilt.compiler)`)
-- **Navigation 3**: Uses `androidx.navigation3:*` artifacts, not legacy `navigation-compose`
-- **Adaptive UI**: Declares `material3-adaptive-navigation3`; the current `NavDisplay` is single-pane. Verify any future two-pane behavior on devices.
-- **Notification permission**: Handled via `RequestNotificationPermission` composable (API 33+)
-- **Room schema**: Export directory configured at `app/schemas/`; enable export and commit a baseline before a schema change.
-- **ProGuard rules**: Active rules cover Room entities/DAOs/databases and Kotlinx Serialization. Explicit WorkManager keep rules are commented out; verify release worker creation before modifying shrink rules.
-
-## Coding Style & Repository Rules
-
-Use four-space indentation, PascalCase for classes and composables, lowerCamelCase for functions/properties, and existing Kotlin formatting. Follow [Repository Rules](docs/governance/RULES.md) for architecture, security, data preservation and verification. Treat the [task ledger](docs/governance/TASKS.md), [roadmap](docs/product-scope/ROADMAP.md) and [implementation status](docs/execution/IMPLEMENTATION-STATUS.md) as the planning and evidence entry points. Do not expose private reports, user task content or credentials. Release publication requires explicit owner approval.
-
-## Files to Know
-
-Maintain the categorized documentation under `docs/` and update links in the root [documentation index](README.md#documentation) when moving or adding files. Keep the root README, AGENTS and LICENSE available as repository entry points.
-
-- `app/build.gradle.kts` — module config, build features, dependencies
-- `gradle/libs.versions.toml` — all dependency versions
-- `docs/governance/SPRINT-AND-PHASE-RULES.md` — sprint/phase process, DoD, verification gates
-- `app/proguard-rules.pro` — release shrink rules
-- `private-docs/audits/` — sprint reports (git-ignored)
-- [Product requirements](docs/product-scope/PRD.md), [Architecture](docs/architecture-engineering/ARCHITECTURE.md), [Data model](docs/architecture-engineering/DATA-MODEL.md), [ADRs](docs/architecture-engineering/adr/README.md), [Build guide](docs/operations/BUILD-GUIDE.md), [Memory](docs/governance/MEMORY.md), [Glossary](docs/governance/GLOSSARY.md) — canonical Layer 15 references
+This root `AGENTS.md` is the canonical repo-wide Codex instruction file. [Repository `.codex/` guidance](.codex/AGENTS.md) applies to that directory.

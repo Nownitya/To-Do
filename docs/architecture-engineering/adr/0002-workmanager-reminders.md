@@ -12,7 +12,7 @@ Use one-time unique WorkManager jobs keyed by task ID through `ReminderScheduler
 
 ## Consequences
 
-Delivery is best effort. Separate persistence and scheduler writes can diverge on failure. Currently the input contains task ID only; generation-aware validation remains a potential improvement. Retain regression coverage for deleted, altered, delayed and permission-denied work.
+Delivery is best effort. Separate persistence and scheduler writes can diverge on failure. Current input contains task ID only; generation-aware validation and early-delivery/completion handling remain potential improvements. Refer to [TSD](../TSD.md) for the current algorithm and required regression scenarios.
 
 ## Evidence
 

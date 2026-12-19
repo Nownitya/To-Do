@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The maintained source is the current development branch and the latest owner-approved release candidate. Historical versions have no committed maintenance guarantee. See [implementation status](../execution/IMPLEMENTATION-STATUS.md) for verified distribution status.
+The maintainer handles reports against the current development source and the currently distributed candidate. Historical versions have no committed maintenance guarantee; the version code 3 candidate is pending approval for distribution. See [implementation status](../execution/IMPLEMENTATION-STATUS.md) for recorded version and distribution status.
 
 ## Reporting a vulnerability
 

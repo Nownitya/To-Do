@@ -10,7 +10,7 @@ Delivery is sequenced by observable outcomes under [Sprint and Phase Rules](../g
 | 01 | TODO-0104 | Reminder scheduling, recovery and navigation checks | Closed |
 | 02 | TODO-0201 | Regression tests and hosted Android CI | Closed |
 | 02 | TODO-0202 | Backup, compatibility and signed candidate | Closed |
-| 02 | TODO-0203 | Play-delivered verification and access decision | Open; v3 delivery and upgrade retention evidence pending |
+| 02 | TODO-0203 | Play-delivered verification and access decision | Open; v3 delivery, upgrade retention and TalkBack retest evidence pending |
 | 03 | TODO-0301 | Approved production submission, listing and public install | Planned |
 | 04 | TODO-0401 | Schema baseline, documentation and measured layout/performance improvements | Planned; documentation work prepared |
 

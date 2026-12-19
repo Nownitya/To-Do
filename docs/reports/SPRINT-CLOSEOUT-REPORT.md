@@ -17,13 +17,8 @@ All four phase exits were marked passed in the report. Hosted CI, signed release
 
 ## Sprint 02 — Produce and verify a signed Play candidate
 
-**Status:** Open as of December 13. TODO-0201 and TODO-0202 recorded closed. TODO-0203 has completed local verification but open Play-delivered checks.
+**Status:** Open. TODO-0201 and TODO-0202 recorded closed. TODO-0203 has recorded local build and automated results, one unresolved TalkBack failure and open Play-delivered checks.
 
-| Gate | Last recorded result |
-|---|---|
-| Unit / lint | 33 tests passed; debug and release lint 0 errors, 35 warnings each |
-| Build | Debug and release passed; signed v3 candidate recorded |
-| Device | API 37 16 KB emulator 13/14 instrumented tests passed; manual TalkBack needed |
-| Play | v3 delivery and upgrade retention evidence pending |
+See the [milestone verification gate table](MILESTONE-VERIFICATION.md#verification-gates-from-recorded-evidence) for the reconciled local test counts, lint, build and device results.
 
-**Carry forward:** TODO-0203-01 owns outstanding Play verification, with maintainer responsible for coordinating manual steps. Sprint 02 remains open until all phase exit conditions pass. See [milestone verification](MILESTONE-VERIFICATION.md) and [ROADMAP.md](../product-scope/ROADMAP.md).
+**Carry forward:** TODO-0203-01 owns outstanding Play verification; maintainer coordinates the TalkBack retest and manual steps. Sprint 02 remains open until all phase exit conditions pass. See [ROADMAP.md](../product-scope/ROADMAP.md).

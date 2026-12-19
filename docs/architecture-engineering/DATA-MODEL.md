@@ -7,18 +7,18 @@ Room database `todo_database`, schema version 1, contains one application entity
 | Field | Kotlin type | Meaning |
 |---|---|---|
 | id | Long | Auto-generated primary key; 0 indicates a new entity |
-| title | String | Required nonblank title (use-case validation) |
+| title | String | Required nonblank title enforced by add use case and editor; update use case delegates directly |
 | description | String | Optional text represented by an empty string when absent |
 | priority | String | LOW, MEDIUM or HIGH; mapped to `TaskPriority` |
 | isCompleted | Boolean | Task completion state |
 | dueDate | LocalDate? | Optional calendar date serialized as text |
 | reminderDateTime | LocalDateTime? | Optional local reminder timestamp serialized as text |
 
-`TaskEntity` and `TaskMappers` bridge Room and the domain `Task` model. `TaskDao` offers reactive queries with bound title/description search and sort-specific SQL, plus single-task read, insert, update and delete. Date converters use ISO-compatible Java time strings.
+`TaskEntity` and mapper extension functions in `TaskMappers.kt` bridge Room and the domain `Task` model. The domain `isImportant` property has no persisted column or mapper assignment and defaults to false on reads. It is not a separate implemented feature. `TaskDao` offers reactive queries with bound title/description search and sort-specific SQL, plus single-task read, insert (`REPLACE` conflict policy), update and delete. Date converters use ISO-compatible Java time strings; reminder timestamps have no time-zone offset stored.
 
 ## Preferences and ownership
 
-DataStore `settings` stores `theme_mode` as a string enum (`SYSTEM`, `LIGHT`, `DARK`). Room owns durable task state. Editor drafts use saved Compose state, and the recently deleted task is held for undo in the ViewModel. Reminder work holds the task ID; the worker reads the current persisted task.
+DataStore `settings` stores `theme_mode` as a string enum (`SYSTEM`, `LIGHT`, `DARK`), falling back to `SYSTEM` only when the key is absent. An unknown stored enum string is not handled explicitly. See [software structure](SSD.md) for transient state and reminder ownership.
 
 ## Schema evolution and backup
 

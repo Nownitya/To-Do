@@ -55,15 +55,17 @@ ___
 * Priority levels (High, Medium, Low)
 * Due date support
 * Task completion tracking
+* Default list ordering: incomplete tasks first, newest task IDs first. Other sort queries exist internally; the current UI does not expose a sort selector.
 
 ### Reminders & Notifications
 
 * Schedule task reminders
 * WorkManager-based background scheduling
 * Notification reminders
-* Notification deep linking
-* Automatic scroll to the relevant task
-* Task highlight animation when opened from a notification
+* Notification-driven task highlighting when the target is present in the home list
+* Generic public notification text for private task titles
+
+Reminder timing is best effort. See the [feature register](docs/product-scope/FEATURES.md) for implemented behavior and verification gaps.
 
 ### User Experience
 
@@ -113,17 +115,6 @@ data/
 ```
 ___
 
-## Project Highlights
-
-* Clean Architecture implementation
-* Dependency Injection using Hilt
-* Offline-first local storage
-* Reminder scheduling with WorkManager
-* Notification navigation and task highlighting
-* Persistent theme preferences using DataStore
-* Modern Android development using Jetpack Compose
-___
-
 ## Documentation
 
 Project specifications, policies and reports are organized by category under `docs/`. The repository entry points are this README, [AGENTS.md](AGENTS.md) and [LICENSE](LICENSE).
@@ -134,59 +125,15 @@ Project specifications, policies and reports are organized by category under `do
 | Business strategy | [Business requirements](docs/business-strategy/BRD.md), [Market requirements](docs/business-strategy/MRD.md) |
 | Product | [PRD](docs/product-scope/PRD.md), [Features](docs/product-scope/FEATURES.md), [Roadmap](docs/product-scope/ROADMAP.md), [Personas](docs/product-scope/PERSONAS.md), [Design](docs/architecture-engineering/DESIGN.md) |
 | Engineering | [Architecture](docs/architecture-engineering/ARCHITECTURE.md), [Technical requirements](docs/architecture-engineering/TRD.md), [Software requirements](docs/architecture-engineering/SRD.md), [Software structure](docs/architecture-engineering/SSD.md), [Technical design](docs/architecture-engineering/TSD.md), [Data model](docs/architecture-engineering/DATA-MODEL.md), [ADRs](docs/architecture-engineering/adr/README.md) |
-| Governance | [Agents](AGENTS.md), [Rules](docs/governance/RULES.md), [Branching](docs/governance/BRANCHING.md), [Sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md), [Glossary](docs/governance/GLOSSARY.md), [Memory](docs/governance/MEMORY.md) |
+| Governance | [Agents](AGENTS.md), [Codex directory guidance](.codex/AGENTS.md), [Rules](docs/governance/RULES.md), [Branching](docs/governance/BRANCHING.md), [Sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md), [Sprint report template](docs/governance/SPRINT-REPORT-TEMPLATE.md), [Glossary](docs/governance/GLOSSARY.md), [Memory](docs/governance/MEMORY.md) |
 | Delivery and quality | [Tasks](docs/governance/TASKS.md), [Implementation status](docs/execution/IMPLEMENTATION-STATUS.md), [Test strategy](docs/testing/TEST-STRATEGY.md), [Sprint closeout](docs/reports/SPRINT-CLOSEOUT-REPORT.md), [Milestone verification](docs/reports/MILESTONE-VERIFICATION.md), [Benchmark report](docs/reports/BENCHMARK-REPORT.md) |
 | Security | [Reporting policy](docs/foundation/SECURITY.md), [Security architecture](docs/security/SECURITY.md) |
 
-## Version History
+The Layer 15 baseline and applicable template documents are represented in this index. API specification is not applicable because the app exposes no REST service. The build guide and ADRs are located in their categorized directories.
 
-### v0.8
+## Version and roadmap
 
-* Notification navigation
-* Auto-scroll to reminder task
-* Task highlight animation
-
-The source now contains version code 3 candidate fixes. See [CHANGELOG.md](docs/foundation/CHANGELOG.md) and [implementation status](docs/execution/IMPLEMENTATION-STATUS.md) for candidate verification and pending distribution work.
-
-### v0.7
-
-* Settings screen
-* Theme persistence
-* System/Light/Dark mode support
-
-### v0.6
-
-* Hilt Dependency Injection
-
-### v0.5
-
-* Search optimization and code improvements
-
-### v0.4
-
-* WorkManager integration
-
-### v0.3
-
-* Due dates and reminders
-
-### v0.2
-
-* Clean Architecture refactor
-
-### v0.1
-
-* Basic CRUD functionality
-___
-
-## Future Improvements
-
-* Statistics dashboard
-* Data export/import
-* Explicit export/restore workflows beyond existing Android system backup
-* Home screen widgets
-* Multi-module architecture
-* Cloud synchronization
+The development source contains version 0.8, version code 3 candidate fixes. See [CHANGELOG.md](docs/foundation/CHANGELOG.md) for version history, [implementation status](docs/execution/IMPLEMENTATION-STATUS.md) for verification and distribution status, and [ROADMAP.md](docs/product-scope/ROADMAP.md) for planned and exploratory work.
 ___
 
 ## Author

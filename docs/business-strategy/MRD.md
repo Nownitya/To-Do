@@ -8,7 +8,7 @@ To-Do addresses individual Android users who want to capture everyday tasks quic
 
 | Segment hypothesis | Need | Product response | Validation |
 |---|---|---|---|
-| Individuals with routine personal tasks | Low-effort capture and retrieval | Task list, priority, search and sorting | Observe capture, find and complete tasks |
+| Individuals with routine personal tasks | Low-effort capture and retrieval | Task list, priority and search with default ordering | Observe capture, find and complete tasks |
 | Users managing deadlines | Clear due dates and optional reminders | Date controls and best-effort notifications | Observe deadline workflow and reminder behavior |
 | Users preferring local storage | Useful offline experience and understandable privacy | Local database and redacted public notifications | Offline and lock-screen walkthrough |
 | Users needing accessible controls | Readable, discoverable actions | Material 3, themes and accessibility semantics | TalkBack, font and keyboard walkthrough |

@@ -11,7 +11,7 @@ Source references: `ReminderSchedulerImpl`, `ReminderWorker`, `NotificationHelpe
 5. At execution, reject absent input (sentinel `-1L`); load the current task through its repository. Skip an absent task, cleared reminder or a reminder more than 15 minutes late.
 6. On API 33+, check notification permission. Retry while `runAttemptCount < 3`, otherwise fail. On permitted execution, build a private notification with the current title and generic public version, then post through `NotificationManagerCompat`.
 
-The worker has no persisted schedule-generation field or explicit early-delivery guard; the grace period controls excessive lateness. WorkManager provides best-effort timing. Scheduling and Room mutation operate separately; exercise failure, cancellation and retry paths before modifying them.
+The worker has no persisted schedule-generation field, explicit early-delivery guard or completion-state check. Completing a task only changes `isCompleted`; the current toggle flow does not cancel reminder work. WorkManager provides best-effort timing. The scheduler enqueues/cancels work without awaiting the returned operation. A write can succeed before scheduling fails; repeated saves after a failure can insert a duplicate task. Exercise failure, cancellation and retry paths before modifying the boundary.
 
 ## Internal data contracts
 
@@ -26,7 +26,7 @@ The worker has no persisted schedule-generation field or explicit early-delivery
 
 ## Search and sorting
 
-`TaskViewModel` updates the query and debounces observation by 300 ms. `TaskRepositoryImpl` selects the DAO query based on `SortField` and maps each entity to a domain task. DAO queries bind the search argument and use SQL `LIKE` with surrounding `%` against title or description. User-entered `%` and `_` retain SQL wildcard meaning in the current query. All active sort queries place incomplete tasks before completed ones. Secondary ordering is descending ID for created date/completion status, ascending due date, HIGH/MEDIUM/LOW priority, case-insensitive title or ascending reminder date. No separate full-text index or explicit tie-breaker exists for the latter sorts.
+`TaskViewModel` updates the query and debounces observation by 300 ms. `TaskRepositoryImpl` selects the DAO query based on `SortField` and maps each entity to a domain task. DAO queries bind the search argument and use SQL `LIKE` with surrounding `%` against title or description. User-entered `%` and `_` retain SQL wildcard meaning in the current query. All active sort queries place incomplete tasks before completed ones. Secondary ordering is descending ID for created date/completion status, ascending due date, HIGH/MEDIUM/LOW priority, case-insensitive title or ascending reminder date. No separate full-text index or explicit tie-breaker exists for the latter sorts. The UI never sends `SortTasks`, so the active user-facing ordering is `CREATED_DATE` (descending ID within completion groups).
 
 ## Notification navigation
 

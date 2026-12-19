@@ -17,7 +17,13 @@ From the root, use the wrapper (`./gradlew` on Unix, `.\gradlew.bat` on Windows)
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
 
-The debug APK is in `app/build/outputs/apk/debug/`; release APKs and AABs are under `app/build/outputs/apk/release/` and `app/build/outputs/bundle/release/`. Build reports are in `app/build/reports/`. Android Studio can run the `app` configuration directly.
+The debug APK is in `app/build/outputs/apk/debug/`; release APKs and AABs are under `app/build/outputs/apk/release/` and `app/build/outputs/bundle/release/`. The release configuration has no signing configuration; the default release outputs are unsigned. Android Studio can run the `app` configuration directly.
+
+| Evidence | Location |
+|---|---|
+| Lint HTML/XML | `app/build/reports/lint-results-*.html` / `lint-results-*.xml` |
+| JVM test HTML / JUnit XML | `app/build/reports/tests/testDebugUnitTest/` / `app/build/test-results/testDebugUnitTest/` |
+| Connected test HTML / XML | `app/build/reports/androidTests/connected/` / `app/build/outputs/androidTest-results/connected/` |
 
 ## Troubleshooting and release
 

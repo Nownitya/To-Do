@@ -6,18 +6,22 @@ To-Do is a single-module, offline-first Android application (`com.nowni.to_do`).
 
 ```mermaid
 flowchart LR
-    User --> UI[Compose / Navigation 3]
-    UI --> VM[TaskViewModel / ThemeViewModel]
-    VM --> Domain[Domain use cases and repository interface]
-    Domain --> Repo[TaskRepositoryImpl]
+    User --> UI[Compose / NavDisplay]
+    UI --> VM[TaskViewModel]
+    UI --> ThemeVM[ThemeViewModel]
+    VM --> Cases[Domain task use cases]
+    Cases --> Contract[TaskRepository interface]
+    Contract --> Repo[TaskRepositoryImpl]
     Repo --> DB[(Room task database)]
     VM --> Scheduler[ReminderScheduler]
     Scheduler --> WM[WorkManager]
     WM --> Worker[ReminderWorker]
-    Worker --> Domain
+    Worker --> Contract
     Worker --> Notify[Android notification]
-    Notify --> UI
-    VM --> Prefs[(DataStore settings)]
+    Notify --> Activity[MainActivity]
+    Activity --> UI
+    ThemeVM --> ThemePreferences[ThemePreferences]
+    ThemePreferences --> Prefs[(DataStore settings)]
 ```
 
 ## Components and responsibilities
@@ -33,7 +37,7 @@ Hilt binds implementations and provides shared dependencies. Domain code depends
 
 ## Data and failure flows
 
-Task writes occur in Room, then reminder changes are requested through WorkManager. These operations are separate and can fail independently; preserve task data and verify recovery before changing this boundary. Unique work is keyed by task ID. The worker rereads the task, skips missing/cleared or excessively late reminders and checks notification permission. Notification taps supply a task ID to the launcher and list navigation. Theme preferences use a separate DataStore flow.
+Task writes and reminder scheduling are separate operations that can fail independently. The application requests WorkManager changes after Room writes; it does not await WorkManager operation completion or provide transactional recovery. See [TSD.md](TSD.md) for the worker, scheduling, search and notification navigation algorithms. See [SSD.md](SSD.md) for lifecycle and state ownership.
 
 ## Decisions and limitations
 

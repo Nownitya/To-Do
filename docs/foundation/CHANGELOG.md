@@ -6,16 +6,25 @@ Notable changes are grouped by release. Version names and codes are separate; a 
 
 - Documentation baseline: contributor guidance, product and engineering specifications, governance, testing and release verification references.
 - Organize project documentation into categories and add market requirements, personas, software structure, technical design and benchmark planning.
+- Audit documentation against source and retained verification reports; reconcile test counts and clarify currently exposed behavior.
 
 ## 0.8 · Version code 3 candidate
 
 - Allow delayed background reminders within a 15-minute grace period.
+- Scope Android system backup and device transfer to the database domain and DataStore directory.
+- Add regression coverage for delayed worker execution.
+
+These are changes introduced in the version code 3 candidate (`498ccf6`). See [implementation status](../execution/IMPLEMENTATION-STATUS.md) for distribution evidence.
+
+## 0.8 · Version code 2 internal testing
+
 - Redact task titles in public notification views and retain task navigation.
 - Preserve editor drafts during Activity recreation and improve accessibility.
-- Restrict backup and device-transfer scope to task data and theme preferences.
+- Introduce task-ID-based reminder work and a current-task lookup in the worker.
+- Add the Settings privacy policy link.
 - Add regression tests and Android build, lint and instrumented CI.
 
-These are candidate changes. See [IMPLEMENTATION-STATUS.md](../execution/IMPLEMENTATION-STATUS.md) for distribution evidence.
+These changes were recorded in the post-`v0.8` remediation and version code 2 internal-testing work. Distribution status remains in the implementation status document.
 
 ## 0.8
 

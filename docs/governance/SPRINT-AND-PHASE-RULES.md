@@ -1,6 +1,6 @@
 # Sprint and Phase Rules — ToDo
 
-> **Document Version:** 1.0.0  
+> **Document Version:** 1.1.0\
 > **Status:** Active  
 > **Repository:** `ToDo` (package `com.nowni.to_do`)  
 > **Project Prefix:** `TODO`
@@ -67,7 +67,7 @@ A sprint closes only when **all** its phases meet their DoD.
    - **Exit declaration** — "Phase closed" or "Deferred to Sprint NN"
 5. **Closeout** — Candidate commit, story results summary, deferred work, sprint DoD verdict
 
-**Update cadence:** Start as progress report; finalize at closeout. Keep the canonical link in the sprint tracker (this document).
+**Update cadence:** Start as progress report; finalize at closeout. The public [roadmap](../product-scope/ROADMAP.md) is the phase status tracker; store detailed evidence in the living private report.
 
 ---
 
@@ -126,7 +126,7 @@ A sprint closes only when **all** its phases meet their DoD.
 | `TODO-0021` | `TODO-0401-03` | `TODO-0401` | Large-screen measurement & fixes |
 | `TODO-0022` | (conditional) | — | Ad monetization reassessment |
 
-> **Rule**: Always use the **phase-scoped ID** (`TODO-NNPP-NN`) in branches, PRs, commit messages, and verification records. Legacy IDs appear only in the ledger and historical references.
+> **Rule**: Use phase IDs (`TODO-NNPP`) in phase branch names and PR titles. Use story IDs (`TODO-NNPP-NN`) in story work, commits and verification records where applicable. Legacy IDs appear only in the mapping and historical references.
 
 ---
 
@@ -143,7 +143,9 @@ Distinguish and label evidence in reports:
 
 Record **device, API level, application ID, date (IST), and build variant** for every device check.
 
-For the Layer 15 sprint/release review, record the candidate revision, expected and observed outcomes, evidence, finding, owner and re-review status. Review product, interaction, architecture, QA and release governance perspectives at planning, before/after task execution and integrated phase closeout. If council review is used, record each seat's GREEN/HOLD decision and rationale; missing required evidence or a HOLD keeps the gate open.
+For the Layer 15 sprint/release review, record the candidate revision, expected and observed outcomes, evidence, finding, owner and re-review status. For new phase reviews, record council decisions from product, interaction, architecture, QA and release governance at planning, before/after task execution and integrated phase closeout. Record each seat's GREEN/HOLD decision and rationale against the candidate; missing required evidence, missing decisions or a HOLD keeps the gate open. Re-review changed candidates. Historical closures retain their originally recorded evidence.
+
+For feature-value reviews, record the user/scenario, consequence of removal, overlap and intended owner, ambiguous behavior, and failure/recovery cases. Record the disposition (keep, clarify, consolidate, retire or gather evidence) and any resulting phase.
 
 The public [implementation status](../execution/IMPLEMENTATION-STATUS.md), [sprint closeout summary](../reports/SPRINT-CLOSEOUT-REPORT.md) and [milestone verification](../reports/MILESTONE-VERIFICATION.md) should reflect recorded outcomes without disclosing private evidence. A locally verified build does not establish publication. Record release decision, candidate, included phases, rollback target and post-publication evidence with owner approval.
 
@@ -155,7 +157,7 @@ If a story cannot meet its acceptance criteria in the current sprint:
 
 1. Document in the living report under "Deferred to Sprint NN"
 2. Assign owner and the evidence needed to resume
-3. Update the sprint tracker's "Outstanding" column
+3. Update the [roadmap](../product-scope/ROADMAP.md) status and [task ledger](TASKS.md) acceptance/open checks.
 4. Do **not** silently roll over — the next sprint's plan must explicitly include it
 
 ---
@@ -163,33 +165,15 @@ If a story cannot meet its acceptance criteria in the current sprint:
 ## 8. Graphify & Documentation Sync
 
 After completing sprint stories:
-- Run `graphify` (or `/graphify`) to update AST knowledge graph
+- Run `graphify` (or `/graphify`) to update the AST knowledge graph when code structure changes significantly.
 - Update `private-docs/audits/` and `README.md` as needed
 - Mark sync complete in closeout checklist
 
 ---
 
-## 9. Reference: Sprint Tracker (Current)
+## 9. Sprint tracker and reports
 
-Report links are available in local checkouts containing the Git-ignored `private-docs/` directory.
-
-| Sprint | Phase IDs | Status | Report |
-|--------|-----------|--------|--------|
-| 01 · Protect task data and make reminders reliable | `TODO-0101`–`TODO-0104` | **Closed** | [sprint-01-report.md](../../private-docs/audits/sprint-01-report.md) |
-| 02 · Produce and verify a signed Play candidate | `TODO-0201`–`TODO-0203` | In progress · `TODO-0201` and `TODO-0202` closed | [Sprint 02 report](../../private-docs/audits/sprint-02-report.md) |
-| 03 · Publish To-Do on Google Play | `TODO-0301` | Planned | Opens at sprint start |
-| 04 · Maintain the released app | `TODO-0401` | Planned | Opens at sprint start |
-
----
-
-## 10. Quick Reference: Phase Exit Conditions (Sprint 01 — Closed)
-
-| Phase | Exit Condition | Stories | Verified |
-|-------|----------------|---------|----------|
-| `TODO-0101` | Working tree, test baseline, active Play versions reproducible | `TODO-0001`–`TODO-0002` | ✅ |
-| `TODO-0102` | Lock-screen redaction + draft recreation pass tests | `TODO-0003`–`TODO-0004` | ✅ (OnePlus 6T, API 30) |
-| `TODO-0103` | Core controls reachable with TalkBack, large text, keyboard | `TODO-0005`–`TODO-0006` | ✅ (OnePlus 6T, API 30) |
-| `TODO-0104` | Scheduling boundary, retry logic, delivery/navigation verified | `TODO-0007`–`TODO-0009` | ✅ (OnePlus 6T, API 30) |
+Use the [roadmap](../product-scope/ROADMAP.md) for current phase status, [task ledger](TASKS.md) for story acceptance and [sprint closeout summary](../reports/SPRINT-CLOSEOUT-REPORT.md) for historical outcomes. Living reports are available only to local checkouts containing the ignored `private-docs/audits/` directory. The current report paths are `private-docs/audits/sprint-01-report.md` and `private-docs/audits/sprint-02-report.md`.
 
 ---
 
