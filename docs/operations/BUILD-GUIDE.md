@@ -19,6 +19,8 @@ From the root, use the wrapper (`./gradlew` on Unix, `.\gradlew.bat` on Windows)
 
 The debug APK is in `app/build/outputs/apk/debug/`; release APKs and AABs are under `app/build/outputs/apk/release/` and `app/build/outputs/bundle/release/`. The release configuration has no signing configuration; the default release outputs are unsigned. Android Studio can run the `app` configuration directly.
 
+The [Android CI workflow](../../.github/workflows/android.yml) runs these build, lint and test checks on pushes to `master`, `develop` and `codex/TODO-*`, on PRs to `master` or `develop`, or by manual dispatch. It runs connected regression tests on an API 35 emulator, excluding the manual TalkBack walkthrough. Its verification artifact includes HTML and raw XML reports; its build artifact contains unsigned outputs. CI does not sign, deploy or publish the app.
+
 | Evidence | Location |
 |---|---|
 | Lint HTML/XML | `app/build/reports/lint-results-*.html` / `lint-results-*.xml` |

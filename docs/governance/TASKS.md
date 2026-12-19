@@ -22,7 +22,7 @@ Use phase-scoped story IDs from the [sprint rules](SPRINT-AND-PHASE-RULES.md). T
 | TODO-0203-02 | Production access decision | Recorded complete |
 | TODO-0301-01 | Listing verification | Planned — verify declarations, assets and selected candidate |
 | TODO-0301-02 | Production submission | Planned — owner approval, review and public install |
-| TODO-0401-01 | Schema export and migration | Planned — track version-1 schema and retained-data upgrade test |
+| TODO-0401-01 | Schema export and migration | In progress — version-1 schema baseline generated; retained-data migration test required before a schema change |
 | TODO-0401-02 | README/release docs | Layer 15 documentation prepared and audited; phase closeout and required verification pending |
 | TODO-0401-03 | Large-screen measurement | Planned — profile and address demonstrated layout/performance issues |
 

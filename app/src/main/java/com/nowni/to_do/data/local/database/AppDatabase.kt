@@ -7,7 +7,7 @@ import com.nowni.to_do.data.local.converter.Converters
 import com.nowni.to_do.data.local.dao.TaskDao
 import com.nowni.to_do.data.local.entity.TaskEntity
 
-@Database(entities = [TaskEntity::class], version = 1, exportSchema = false)
+@Database(entities = [TaskEntity::class], version = 1, exportSchema = true)
 
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {

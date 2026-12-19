@@ -2,9 +2,10 @@ name: Android CI
 
 on:
   push:
-    branches: [master, develop, 'codex/TODO-0201-*']
+    branches: [master, develop, 'codex/TODO-*']
   pull_request:
     branches: [master, develop]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -57,14 +58,17 @@ jobs:
           name: android-verification
           path: |
             app/build/reports/lint-results-*.html
+            app/build/reports/lint-results-*.xml
             app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
             app/build/reports/androidTests/connected/
+            app/build/outputs/androidTest-results/connected/
           retention-days: 7
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: android-build
+          name: android-unsigned-build
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/bundle/release/*.aab

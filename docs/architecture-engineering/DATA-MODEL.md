@@ -22,6 +22,6 @@ DataStore `settings` stores `theme_mode` as a string enum (`SYSTEM`, `LIGHT`, `D
 
 ## Schema evolution and backup
 
-The Gradle schema directory is configured at `app/schemas/`, but `AppDatabase` has `exportSchema = false` and no schema files are tracked. Enable export and commit the version-1 baseline before changing the schema; add and verify explicit migrations against existing data (TODO-0401-01). No destructive fallback is configured in `DatabaseModule`.
+Room schema export is enabled and the version-1 baseline is stored at `app/schemas/com.nowni.to_do.data.local.database.AppDatabase/1.json`. Keep this baseline under version control. Before changing the schema, add an explicit migration and verify that existing tasks survive an upgrade (TODO-0401-01). No destructive fallback is configured in `DatabaseModule`.
 
 System backup rules include the database domain and DataStore directory; see [security architecture](../security/SECURITY.md). Upgrade-retention verification remains open for the Play candidate.

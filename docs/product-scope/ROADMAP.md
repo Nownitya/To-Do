@@ -12,11 +12,11 @@ Delivery is sequenced by observable outcomes under [Sprint and Phase Rules](../g
 | 02 | TODO-0202 | Backup, compatibility and signed candidate | Closed |
 | 02 | TODO-0203 | Play-delivered verification and access decision | Open; v3 delivery, upgrade retention and TalkBack retest evidence pending |
 | 03 | TODO-0301 | Approved production submission, listing and public install | Planned |
-| 04 | TODO-0401 | Schema baseline, documentation and measured layout/performance improvements | Planned; documentation work prepared |
+| 04 | TODO-0401 | Schema baseline, documentation and measured layout/performance improvements | In progress; schema baseline generated and documentation prepared; device measurement pending |
 
 ## Release boundaries
 
-Complete remaining Play-delivered checks before production submission. Publish only with owner approval and candidate evidence. Sprint 04 maintenance is independently prepared where dependencies allow; completing documentation does not close its schema or device gates.
+Finish development and local verification before Play Console work. Complete the remaining Play-delivered checks before production submission. Publish only with owner approval and candidate evidence. Sprint 04 maintenance can proceed while TODO-0203 remains open; its schema and device gates must pass before closeout.
 
 ## Conditional backlog
 
