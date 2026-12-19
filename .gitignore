@@ -1,16 +1,38 @@
+# Gradle, Kotlin and Android build outputs
+.gradle/
+.kotlin/
+build/
+.externalNativeBuild/
+.cxx/
+/captures/
+local.properties
+
+# Local Android Studio / IntelliJ settings
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
+/.idea/caches/
+/.idea/libraries/
+/.idea/modules/
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+/.idea/appInsightsSettings.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/misc.xml
+/.idea/git_toolbox_blame.xml
+/.idea/markdown.xml
+
+# Release artifacts and signing material
+/app/release/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.jks
+*.keystore
+
+# Private documentation and local environment files
 /private-docs/
+/~/
+.DS_Store
