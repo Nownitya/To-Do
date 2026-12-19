@@ -16,4 +16,4 @@ App-layer encryption beyond Android's platform storage protections is not implem
 
 ## Dependency hygiene and incidents
 
-Track dependencies in the version catalog; review applicable advisories before releases or dependency changes and record dispositions. Keep CI permissions minimal. Report vulnerabilities through the [public security policy](../../SECURITY.md), assess impact and verify remediation before coordinated distribution.
+Track dependencies in the version catalog; review applicable advisories before releases or dependency changes and record dispositions. Keep CI permissions minimal. Report vulnerabilities through the [public security policy](../foundation/SECURITY.md), assess impact and verify remediation before coordinated distribution.

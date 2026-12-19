@@ -26,4 +26,4 @@ All four phase exits were marked passed in the report. Hosted CI, signed release
 | Device | API 37 16 KB emulator 13/14 instrumented tests passed; manual TalkBack needed |
 | Play | v3 delivery and upgrade retention evidence pending |
 
-**Carry forward:** TODO-0203-01 owns outstanding Play verification, with maintainer responsible for coordinating manual steps. Sprint 02 remains open until all phase exit conditions pass. See [milestone verification](MILESTONE-VERIFICATION.md) and [ROADMAP.md](../../ROADMAP.md).
+**Carry forward:** TODO-0203-01 owns outstanding Play verification, with maintainer responsible for coordinating manual steps. Sprint 02 remains open until all phase exit conditions pass. See [milestone verification](MILESTONE-VERIFICATION.md) and [ROADMAP.md](../product-scope/ROADMAP.md).

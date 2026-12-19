@@ -37,4 +37,4 @@ Task writes occur in Room, then reminder changes are requested through WorkManag
 
 ## Decisions and limitations
 
-See [ADRs](adr/README.md), [DATA-MODEL.md](DATA-MODEL.md), [SRD.md](SRD.md) and [TRD.md](TRD.md). Database schema export and measured large-screen behavior remain open; current `NavDisplay` uses a single back stack rather than a verified two-pane layout.
+See [ADRs](adr/README.md), [DATA-MODEL.md](DATA-MODEL.md), [SRD.md](SRD.md), [TRD.md](TRD.md), [SSD.md](SSD.md) and [TSD.md](TSD.md). Database schema export and measured large-screen behavior remain open; current `NavDisplay` uses a single back stack rather than a verified two-pane layout.

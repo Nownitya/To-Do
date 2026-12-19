@@ -12,7 +12,7 @@
 | Compose BOM / Room / WorkManager | 2026.03.00 / 2.8.4 / 2.11.1 |
 | Release controls | R8 minification, resource shrinking, owner-managed signing |
 
-Source of truth: [version catalog](gradle/libs.versions.toml), [module configuration](app/build.gradle.kts), and [build guide](docs/BUILD-GUIDE.md).
+Source of truth: [version catalog](../../gradle/libs.versions.toml), [module configuration](../../app/build.gradle.kts), and [build guide](../operations/BUILD-GUIDE.md).
 
 ## Engineering requirements
 
@@ -29,4 +29,4 @@ Source of truth: [version catalog](gradle/libs.versions.toml), [module configura
 
 No numeric memory, binary size, startup, battery or frame-time budget is approved. Profile representative task lists and large-screen configurations under TODO-0401-03 before establishing thresholds. WorkManager delivery is best effort; device scheduling is outside the app's direct control. The current worker skips reminders over 15 minutes late and caps denied-permission retries at three.
 
-Quality gates and evidence are defined in [test strategy](docs/testing/TEST-STRATEGY.md).
+Quality gates and evidence are defined in [test strategy](../testing/TEST-STRATEGY.md). The [benchmark report](../reports/BENCHMARK-REPORT.md) records available observations and planned measurements.

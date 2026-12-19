@@ -24,4 +24,4 @@
 | Play upgrade | Package upgrade observed for earlier candidate | Demonstrate retained task data across supported Play update |
 | Production access | Decision recorded complete | Confirm listing/declarations and owner submission approval |
 
-Record date, candidate hash, device/OS, variant, expected and observed outcome, evidence and owner in the private living report. After publication, verify Play availability, install and smoke results and confirm artifact correspondence. No production publication or post-publication smoke completion is recorded. See [sprint reports](SPRINT-CLOSEOUT-REPORT.md) and [implementation status](../../IMPLEMENTATION-STATUS.md).
+Record date, candidate hash, device/OS, variant, expected and observed outcome, evidence and owner in the private living report. After publication, verify Play availability, install and smoke results and confirm artifact correspondence. No production publication or post-publication smoke completion is recorded. See [sprint reports](SPRINT-CLOSEOUT-REPORT.md) and [implementation status](../execution/IMPLEMENTATION-STATUS.md).

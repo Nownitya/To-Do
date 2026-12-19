@@ -20,4 +20,4 @@ The project currently has one Android app, local persistence and no backend serv
 
 ## Acceptance
 
-[PRD.md](PRD.md) translates these objectives into functional requirements. [ROADMAP.md](ROADMAP.md) defines delivery gates. Release decisions belong to the project owner.
+[PRD.md](../product-scope/PRD.md) translates these objectives into functional requirements. [MRD.md](MRD.md) records market hypotheses and [ROADMAP.md](../product-scope/ROADMAP.md) defines delivery gates. Release decisions belong to the project owner.

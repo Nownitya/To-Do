@@ -3,10 +3,10 @@
 ## Durable project context
 
 - Android-only, offline-first task manager; application ID `com.nowni.to_do`. One app module is currently appropriate.
-- Adopted Kotlin/Compose, Room, Hilt, DataStore, WorkManager and Navigation 3; rationale is captured in [architecture decisions](adr/README.md).
+- Adopted Kotlin/Compose, Room, Hilt, DataStore, WorkManager and Navigation 3; rationale is captured in [architecture decisions](../architecture-engineering/adr/README.md).
 - The December 2026 remediation addressed notification privacy, saved drafts, accessibility and reminder robustness. Sprint 01 closed; Sprint 02 has outstanding Play evidence.
 - Version code 3 is locally signed in recorded evidence. Production publication is not recorded as complete.
-- Use [TASKS.md](TASKS.md) for phase/story identities and [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md) for the latest evidence summary. Keep personal account information, signing details and detailed device evidence in `private-docs/`.
+- Use [TASKS.md](TASKS.md) for phase/story identities and [IMPLEMENTATION-STATUS.md](../execution/IMPLEMENTATION-STATUS.md) for the latest evidence summary. Keep personal account information, signing details and detailed device evidence in `private-docs/`.
 
 ## Debt ledger
 

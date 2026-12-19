@@ -14,6 +14,6 @@ Use Material 3 and the existing Compose theme to make task capture, retrieval an
 | Settings | Theme picker, version and privacy link | Selection persists and headings/actions are announced |
 | Notification | Generic public text, private title, task navigation | Public text omits task title; tapping reveals intended task when present |
 
-Use the existing [screenshots](screenshots/) as visual references. Check text scaling, touch and keyboard reachability, content descriptions and headings with TalkBack. Large-screen/two-pane behavior and list performance are open measurement work under TODO-0401-03; treat changes as proposals until verified.
+Use the existing [screenshots](../../screenshots/) as visual references. Check text scaling, touch and keyboard reachability, content descriptions and headings with TalkBack. Large-screen/two-pane behavior and list performance are open measurement work under TODO-0401-03; treat changes as proposals until verified.
 
-See [PRD.md](PRD.md) and [test strategy](docs/testing/TEST-STRATEGY.md) for acceptance.
+See [PRD.md](../product-scope/PRD.md) and [test strategy](../testing/TEST-STRATEGY.md) for acceptance.

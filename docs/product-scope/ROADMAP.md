@@ -1,6 +1,6 @@
 # Product Roadmap
 
-Delivery is sequenced by observable outcomes under [Sprint and Phase Rules](docs/governance/SPRINT-AND-PHASE-RULES.md). Status is based on recorded evidence as of December 13, 2026, with documentation reviewed December 19.
+Delivery is sequenced by observable outcomes under [Sprint and Phase Rules](../governance/SPRINT-AND-PHASE-RULES.md). Status is based on recorded evidence as of December 13, 2026, with documentation reviewed December 19.
 
 | Sprint | Phase | Outcome and gate | Status |
 |---|---|---|---|
@@ -22,4 +22,4 @@ Complete remaining Play-delivered checks before production submission. Publish o
 
 Statistics, widgets, export/import, cloud sync and multi-module restructuring are exploratory. Advertising requires a dedicated, approved sprint and a new privacy and Play policy review. No target date or version is committed for these ideas.
 
-See [TASKS.md](TASKS.md) for story acceptance and [implementation status](IMPLEMENTATION-STATUS.md) for evidence.
+See [TASKS.md](../governance/TASKS.md) for story acceptance and [implementation status](../execution/IMPLEMENTATION-STATUS.md) for evidence.

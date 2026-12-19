@@ -1,6 +1,6 @@
 # Task Ledger
 
-Use phase-scoped story IDs from the [sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md). This ledger reflects recorded phase outcomes, not a new verification run. The maintainer assigns individual owners as work starts and retains detailed acceptance evidence privately.
+Use phase-scoped story IDs from the [sprint rules](SPRINT-AND-PHASE-RULES.md). This ledger reflects recorded phase outcomes, not a new verification run. The maintainer assigns individual owners as work starts and retains detailed acceptance evidence privately.
 
 | Story | Work | Acceptance / status |
 |---|---|---|
@@ -26,4 +26,4 @@ Use phase-scoped story IDs from the [sprint rules](docs/governance/SPRINT-AND-PH
 | TODO-0401-02 | README/release docs | Documentation prepared; phase closeout and review pending |
 | TODO-0401-03 | Large-screen measurement | Planned — profile and address demonstrated layout/performance issues |
 
-Conditional advertising work has no new phase/story ID until approved. See [ROADMAP.md](ROADMAP.md) and [implementation status](IMPLEMENTATION-STATUS.md). Sprint tracker is maintained in governance; supporting checks belong to the relevant story instead of receiving duplicate IDs.
+Conditional advertising work has no new phase/story ID until approved. See [ROADMAP.md](../product-scope/ROADMAP.md) and [implementation status](../execution/IMPLEMENTATION-STATUS.md). Sprint tracker is maintained in governance; supporting checks belong to the relevant story instead of receiving duplicate IDs.

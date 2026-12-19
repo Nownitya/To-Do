@@ -4,6 +4,8 @@
 
 Help Android users capture, organize and complete personal tasks without requiring an account or backend. A user can create a task quickly, find it later, track completion and request a best-effort reminder. The target is a single-device experience with Android-supported backup. Account sync, widgets, statistics and explicit import/export are future ideas, subject to approval.
 
+See [PERSONAS.md](PERSONAS.md) for hypothesized user contexts and validation scenarios.
+
 ## Functional requirements and acceptance
 
 | ID | Requirement | Acceptance |
@@ -20,4 +22,4 @@ Help Android users capture, organize and complete personal tasks without requiri
 
 ## Non-functional and release acceptance
 
-Support API 26+, offline core flows, Material 3 UI, and best-effort background work. Treat notification denial as a recoverable condition. Use the device and automated checks in [TEST-STRATEGY.md](docs/testing/TEST-STRATEGY.md). Product requirements express intended behavior; [FEATURES.md](FEATURES.md) and [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md) distinguish verified outcomes from outstanding work.
+Support API 26+, offline core flows, Material 3 UI, and best-effort background work. Treat notification denial as a recoverable condition. Use the device and automated checks in [TEST-STRATEGY.md](../testing/TEST-STRATEGY.md). Product requirements express intended behavior; [FEATURES.md](FEATURES.md) and [IMPLEMENTATION-STATUS.md](../execution/IMPLEMENTATION-STATUS.md) distinguish verified outcomes from outstanding work.

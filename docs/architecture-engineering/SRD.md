@@ -17,4 +17,4 @@
 
 Task UI state exposes tasks, search, sort, loading and error. User events dispatch to use cases; navigation and snackbar are emitted as UI events. Task completion, deletion, undo and scheduling are separate transitions. A failed scheduler request after a Room write is a partial failure; desired recovery avoids duplicate tasks and work and must be verified. WorkManager missing input fails; missing task/cleared reminder or excessive delay returns success without notification, and permission denial retries within the configured limit.
 
-Notification triggers and active search may affect visibility of the targeted task; verify foreground, background and cold launch. See [architecture](ARCHITECTURE.md), [data model](DATA-MODEL.md) and [implementation status](IMPLEMENTATION-STATUS.md) for current limitations.
+Notification triggers and active search may affect visibility of the targeted task; verify foreground, background and cold launch. See [architecture](ARCHITECTURE.md), [data model](DATA-MODEL.md) and [implementation status](../execution/IMPLEMENTATION-STATUS.md) for current limitations.

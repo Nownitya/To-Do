@@ -16,4 +16,4 @@ Platform/user lock-screen and backup settings affect observed behavior. Verify r
 
 ## Evidence
 
-`NotificationHelper`, `backup_rules.xml`, `data_extraction_rules.xml`; [security architecture](../docs/security/SECURITY.md).
+`NotificationHelper`, `backup_rules.xml`, `data_extraction_rules.xml`; [security architecture](../../security/SECURITY.md).

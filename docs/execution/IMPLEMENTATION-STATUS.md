@@ -17,7 +17,7 @@ Reviewed December 19, 2026 against development source and the latest locally ava
 
 ## Delivery status
 
-Sprint 01 closed; Sprint 02 phases TODO-0201 and TODO-0202 closed; TODO-0203 open. Sprint 03 production submission has no recorded completion. Sprint 04 documentation preparation is in progress; migration and performance work remain open. See [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md) and [milestone verification](docs/reports/MILESTONE-VERIFICATION.md).
+Sprint 01 closed; Sprint 02 phases TODO-0201 and TODO-0202 closed; TODO-0203 open. Sprint 03 production submission has no recorded completion. Sprint 04 documentation preparation is in progress; migration and performance work remain open. See [ROADMAP.md](../product-scope/ROADMAP.md), [TASKS.md](../governance/TASKS.md) and [milestone verification](../reports/MILESTONE-VERIFICATION.md).
 
 ## Known gaps
 

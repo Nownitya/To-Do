@@ -88,13 +88,15 @@ Write concise, descriptive commit subjects, following examples such as `Refactor
 
 ## Coding Style & Repository Rules
 
-Use four-space indentation, PascalCase for classes and composables, lowerCamelCase for functions/properties, and existing Kotlin formatting. Follow [Repository Rules](docs/governance/RULES.md) for architecture, security, data preservation and verification. Treat the [task ledger](TASKS.md), [roadmap](ROADMAP.md) and [implementation status](IMPLEMENTATION-STATUS.md) as the planning and evidence entry points. Do not expose private reports, user task content or credentials. Release publication requires explicit owner approval.
+Use four-space indentation, PascalCase for classes and composables, lowerCamelCase for functions/properties, and existing Kotlin formatting. Follow [Repository Rules](docs/governance/RULES.md) for architecture, security, data preservation and verification. Treat the [task ledger](docs/governance/TASKS.md), [roadmap](docs/product-scope/ROADMAP.md) and [implementation status](docs/execution/IMPLEMENTATION-STATUS.md) as the planning and evidence entry points. Do not expose private reports, user task content or credentials. Release publication requires explicit owner approval.
 
 ## Files to Know
+
+Maintain the categorized documentation under `docs/` and update links in the root [documentation index](README.md#documentation) when moving or adding files. Keep the root README, AGENTS and LICENSE available as repository entry points.
 
 - `app/build.gradle.kts` — module config, build features, dependencies
 - `gradle/libs.versions.toml` — all dependency versions
 - `docs/governance/SPRINT-AND-PHASE-RULES.md` — sprint/phase process, DoD, verification gates
 - `app/proguard-rules.pro` — release shrink rules
 - `private-docs/audits/` — sprint reports (git-ignored)
-- [Product requirements](PRD.md), [Architecture](ARCHITECTURE.md), [Data model](DATA-MODEL.md), [ADRs](adr/README.md), [Build guide](docs/BUILD-GUIDE.md), [Memory](MEMORY.md), [Glossary](GLOSSARY.md) — canonical Layer 15 references
+- [Product requirements](docs/product-scope/PRD.md), [Architecture](docs/architecture-engineering/ARCHITECTURE.md), [Data model](docs/architecture-engineering/DATA-MODEL.md), [ADRs](docs/architecture-engineering/adr/README.md), [Build guide](docs/operations/BUILD-GUIDE.md), [Memory](docs/governance/MEMORY.md), [Glossary](docs/governance/GLOSSARY.md) — canonical Layer 15 references

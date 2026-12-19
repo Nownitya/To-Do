@@ -16,4 +16,4 @@ Delivery is best effort. Separate persistence and scheduler writes can diverge o
 
 ## Evidence
 
-`ReminderScheduler`, `ReminderWorker`, `ReminderAndRepositoryInstrumentedTest`; [implementation status](../IMPLEMENTATION-STATUS.md).
+`ReminderScheduler`, `ReminderWorker`, `ReminderAndRepositoryInstrumentedTest`; [implementation status](../../execution/IMPLEMENTATION-STATUS.md).

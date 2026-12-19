@@ -5,6 +5,7 @@ Notable changes are grouped by release. Version names and codes are separate; a 
 ## Unreleased
 
 - Documentation baseline: contributor guidance, product and engineering specifications, governance, testing and release verification references.
+- Organize project documentation into categories and add market requirements, personas, software structure, technical design and benchmark planning.
 
 ## 0.8 · Version code 3 candidate
 
@@ -14,7 +15,7 @@ Notable changes are grouped by release. Version names and codes are separate; a 
 - Restrict backup and device-transfer scope to task data and theme preferences.
 - Add regression tests and Android build, lint and instrumented CI.
 
-These are candidate changes. See [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md) for distribution evidence.
+These are candidate changes. See [IMPLEMENTATION-STATUS.md](../execution/IMPLEMENTATION-STATUS.md) for distribution evidence.
 
 ## 0.8
 

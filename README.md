@@ -36,7 +36,7 @@ ___
 3. Sync the project with Gradle files.
 4. Run the app on an emulator or physical device.
 
-From the repository root, run `./gradlew :app:assembleDebug :app:testDebugUnitTest` on macOS/Linux or `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` on Windows. See the [build guide](docs/BUILD-GUIDE.md) for installation, release, lint and connected tests.
+From the repository root, run `./gradlew :app:assembleDebug :app:testDebugUnitTest` on macOS/Linux or `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` on Windows. See the [build guide](docs/operations/BUILD-GUIDE.md) for installation, release, lint and connected tests.
 ___
 
 ## Features
@@ -126,14 +126,17 @@ ___
 
 ## Documentation
 
+Project specifications, policies and reports are organized by category under `docs/`. The repository entry points are this README, [AGENTS.md](AGENTS.md) and [LICENSE](LICENSE).
+
 | Area | Documents |
 |---|---|
-| Getting started | [Build guide](docs/BUILD-GUIDE.md), [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md) |
-| Product | [Business requirements](BRD.md), [PRD](PRD.md), [Features](FEATURES.md), [Roadmap](ROADMAP.md), [Design](DESIGN.md) |
-| Engineering | [Architecture](ARCHITECTURE.md), [Technical requirements](TRD.md), [Software requirements](SRD.md), [Data model](DATA-MODEL.md), [ADRs](adr/README.md) |
-| Governance | [Agents](AGENTS.md), [Rules](docs/governance/RULES.md), [Branching](BRANCHING.md), [Sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md), [Glossary](GLOSSARY.md), [Memory](MEMORY.md) |
-| Delivery and quality | [Tasks](TASKS.md), [Implementation status](IMPLEMENTATION-STATUS.md), [Test strategy](docs/testing/TEST-STRATEGY.md), [Sprint closeout](docs/reports/SPRINT-CLOSEOUT-REPORT.md), [Milestone verification](docs/reports/MILESTONE-VERIFICATION.md) |
-| Security | [Reporting policy](SECURITY.md), [Security architecture](docs/security/SECURITY.md) |
+| Getting started | [Build guide](docs/operations/BUILD-GUIDE.md), [Contributing](docs/foundation/CONTRIBUTING.md), [Changelog](docs/foundation/CHANGELOG.md) |
+| Business strategy | [Business requirements](docs/business-strategy/BRD.md), [Market requirements](docs/business-strategy/MRD.md) |
+| Product | [PRD](docs/product-scope/PRD.md), [Features](docs/product-scope/FEATURES.md), [Roadmap](docs/product-scope/ROADMAP.md), [Personas](docs/product-scope/PERSONAS.md), [Design](docs/architecture-engineering/DESIGN.md) |
+| Engineering | [Architecture](docs/architecture-engineering/ARCHITECTURE.md), [Technical requirements](docs/architecture-engineering/TRD.md), [Software requirements](docs/architecture-engineering/SRD.md), [Software structure](docs/architecture-engineering/SSD.md), [Technical design](docs/architecture-engineering/TSD.md), [Data model](docs/architecture-engineering/DATA-MODEL.md), [ADRs](docs/architecture-engineering/adr/README.md) |
+| Governance | [Agents](AGENTS.md), [Rules](docs/governance/RULES.md), [Branching](docs/governance/BRANCHING.md), [Sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md), [Glossary](docs/governance/GLOSSARY.md), [Memory](docs/governance/MEMORY.md) |
+| Delivery and quality | [Tasks](docs/governance/TASKS.md), [Implementation status](docs/execution/IMPLEMENTATION-STATUS.md), [Test strategy](docs/testing/TEST-STRATEGY.md), [Sprint closeout](docs/reports/SPRINT-CLOSEOUT-REPORT.md), [Milestone verification](docs/reports/MILESTONE-VERIFICATION.md), [Benchmark report](docs/reports/BENCHMARK-REPORT.md) |
+| Security | [Reporting policy](docs/foundation/SECURITY.md), [Security architecture](docs/security/SECURITY.md) |
 
 ## Version History
 
@@ -143,7 +146,7 @@ ___
 * Auto-scroll to reminder task
 * Task highlight animation
 
-The source now contains version code 3 candidate fixes. See [CHANGELOG.md](CHANGELOG.md) and [implementation status](IMPLEMENTATION-STATUS.md) for candidate verification and pending distribution work.
+The source now contains version code 3 candidate fixes. See [CHANGELOG.md](docs/foundation/CHANGELOG.md) and [implementation status](docs/execution/IMPLEMENTATION-STATUS.md) for candidate verification and pending distribution work.
 
 ### v0.7
 

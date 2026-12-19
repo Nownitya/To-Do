@@ -24,4 +24,4 @@ The debug APK is in `app/build/outputs/apk/debug/`; release APKs and AABs are un
 - If SDK or JDK resolution fails, check SDK Manager, `local.properties` and the daemon toolchain configuration in `gradle/gradle-daemon-jvm.properties`. Java source/target is 17 while the Gradle daemon uses 21.
 - If connected tests cannot find a target, check `adb devices`, start an emulator or authorize USB debugging. For hosted-equivalent regression, pass `-Pandroid.testInstrumentationRunnerArguments.notClass=com.nowni.to_do.TalkBackWalkthrough`.
 - Review failing test/lint reports before retrying. Check the exact Gradle wrapper and catalog versions before changing dependencies.
-- Release signing uses owner-controlled material outside Git. The normal release build is not evidence of a signed or published candidate. Follow [milestone verification](reports/MILESTONE-VERIFICATION.md) and get owner approval before distribution.
+- Release signing uses owner-controlled material outside Git. The normal release build is not evidence of a signed or published candidate. Follow [milestone verification](../reports/MILESTONE-VERIFICATION.md) and get owner approval before distribution.

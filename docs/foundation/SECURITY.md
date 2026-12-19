@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The maintained source is the current development branch and the latest owner-approved release candidate. Historical versions have no committed maintenance guarantee. See [implementation status](IMPLEMENTATION-STATUS.md) for verified distribution status.
+The maintained source is the current development branch and the latest owner-approved release candidate. Historical versions have no committed maintenance guarantee. See [implementation status](../execution/IMPLEMENTATION-STATUS.md) for verified distribution status.
 
 ## Reporting a vulnerability
 
@@ -10,4 +10,4 @@ Contact the repository maintainer privately through GitHub or use its private vu
 
 The maintainer will assess severity, agree on remediation and coordinate disclosure. A response or resolution SLA has not been established. Public release timing depends on verified fixes and maintainer approval.
 
-See [security architecture](docs/security/SECURITY.md) for engineering controls and [contribution guidance](CONTRIBUTING.md) for verification expectations.
+See [security architecture](../security/SECURITY.md) for engineering controls and [contribution guidance](CONTRIBUTING.md) for verification expectations.

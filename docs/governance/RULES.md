@@ -15,4 +15,4 @@
 
 ## Workflow and verification
 
-Use [Sprint and Phase Rules](SPRINT-AND-PHASE-RULES.md) and [BRANCHING.md](../../BRANCHING.md). Test observed behavior with existing tools. Phase closeout requires all defined gates and actual evidence; document any gaps, owner and required retest. Never declare publication from local build success. Owner approval is required for release publication. Update impacted documents and the sprint report, and run Graphify for significant structure changes as prescribed by sprint rules.
+Use [Sprint and Phase Rules](SPRINT-AND-PHASE-RULES.md) and [BRANCHING.md](BRANCHING.md). Test observed behavior with existing tools. Phase closeout requires all defined gates and actual evidence; document any gaps, owner and required retest. Never declare publication from local build success. Owner approval is required for release publication. Update impacted documents and the sprint report, and run Graphify for significant structure changes as prescribed by sprint rules.

@@ -15,4 +15,4 @@
 | Sprint | Milestone owning one or more phases |
 | Definition of Done (DoD) | All specified exit conditions and verification gates are satisfied |
 | Play delivery | Installation through Google Play, distinct from locally installed APKs |
-| `sim`, `build`, `device`, `play` | Evidence labels defined in the [sprint rules](docs/governance/SPRINT-AND-PHASE-RULES.md) |
+| `sim`, `build`, `device`, `play` | Evidence labels defined in the [sprint rules](SPRINT-AND-PHASE-RULES.md) |

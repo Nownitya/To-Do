@@ -20,4 +20,4 @@ Feature IDs are stable documentation identifiers. Status describes current sourc
 | F-14 | Schema export and migration coverage | Planned | TODO-0401-01 |
 | F-15 | Statistics, widgets, explicit export/import and sync | Exploratory | Roadmap conditional backlog |
 
-See [PRD](PRD.md), [test strategy](docs/testing/TEST-STRATEGY.md) and [implementation status](IMPLEMENTATION-STATUS.md) for acceptance and verification. New feature IDs are appended; retire features by recording the reason and status.
+See [PRD](PRD.md), [test strategy](../testing/TEST-STRATEGY.md) and [implementation status](../execution/IMPLEMENTATION-STATUS.md) for acceptance and verification. New feature IDs are appended; retire features by recording the reason and status.
